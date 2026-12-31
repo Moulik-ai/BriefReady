@@ -27,6 +27,12 @@ function signalFor(text: string, item: ExtractedPhrase): Signal {
   const after = text.slice(item.endIndex, end);
   if (any(cues.negativeBefore).test(before) || any(cues.negativeAfter).test(after)) return "negative";
   if (any(cues.uncertain).test(text.slice(start, end))) return "uncertain";
+  if (
+  /\b(book|booking|reserve|reservation)\b/i.test(item.phrase) &&
+  !/\b(directly|online|callback|request form|calendar|instant|specific time)\b/i.test(item.phrase)
+) {
+  return "ambiguous";
+}
   return item.signal;
 }
 
