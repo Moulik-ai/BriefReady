@@ -1,0 +1,6 @@
+{
+  "negativeBefore": ["\\bno\\b(?! later than| more than| less than)", "\\bwithout\\b", "\\b(don['’]t|do not|doesn['’]t|does not) (need|want|include|add)\\b", "\\b(skip|exclude|leave out)\\b"],
+  "negativeAfter": ["\\bnot (needed|required|necessary)\\b"],
+  "uncertain": ["\\b(might|maybe|perhaps|possibly|if possible)\\b", "\\bcould\\b(?! you)", "\\bmay (add|want|need)\\b"],
+  "clauseBreak": ["[.!?;\\n]", "\\bbut\\b", "(,|\\band\\b)(?=\\s*(please )?(add|include|show|create|build|make|we|i|just)\\b)"]
+}

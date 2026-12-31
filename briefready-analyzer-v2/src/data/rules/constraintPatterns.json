@@ -1,0 +1,1 @@
+["\\bbudget( is| of)? (₹|rs\\.? ?|inr |\\$)?\\d[\\d,]*k?", "\\bmobile[- ]friendly\\b", "\\bmust work on (mobile|phones)\\b"]
