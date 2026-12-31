@@ -9,7 +9,14 @@ import cues from "../data/rules/cueWords.json";
 import { findPattern } from "./patternMatcher";
 import { findWords } from "./vocabularyMatcher";
 
-import type { ExtractedPhrase, Signal } from "./types";
+import type {
+  ExtractedPhrase as MatchedPhrase,
+  Signal
+} from "./types";
+
+import type {
+  ExtractedPhrase as CoreExtractedPhrase
+} from "../types";
 
 const any = (list: string[]) => new RegExp(list.join("|"), "i");
 
@@ -31,7 +38,7 @@ function clauseAround(text: string, position: number) {
 }
 
 // Determines the contextual signal of an extracted phrase.
-function signalFor(text: string, item: ExtractedPhrase): Signal {
+function signalFor(text: string, item: MatchedPhrase): Signal {
   const { start, end } = clauseAround(text, item.startIndex);
 
   const before = text.slice(start, item.startIndex);
@@ -62,7 +69,7 @@ function signalFor(text: string, item: ExtractedPhrase): Signal {
 }
 
 // Keeps the earlier or longer match when two matches overlap.
-function removeOverlaps(items: ExtractedPhrase[]) {
+function removeOverlaps(items: MatchedPhrase[]): MatchedPhrase[] {
   let lastEnd = 0;
 
   return items
@@ -81,7 +88,9 @@ function removeOverlaps(items: ExtractedPhrase[]) {
 }
 
 // Extracts phrases and assigns contextual signals.
-export function extractPhrases(request: string): ExtractedPhrase[] {
+export function extractPhrases(
+  request: string
+): CoreExtractedPhrase[] {
   const items = removeOverlaps([
     ...Object.entries(features).flatMap(([category, words]) =>
       findWords(request, words, category)
@@ -129,9 +138,9 @@ export function extractPhrases(request: string): ExtractedPhrase[] {
 
   return [...items, ...owners]
     .sort((a, b) => a.startIndex - b.startIndex)
-    .map((item, index) => ({
-      ...item,
-      id: `phrase-${index + 1}`,
-      signal: signalFor(request, item)
-    }));
+    .map((item, index): CoreExtractedPhrase => ({
+  ...item,
+  id: `phrase-${index + 1}`,
+  signal: signalFor(request, item)
+}));
 }
