@@ -481,7 +481,7 @@ export default function App() {
           <div className="glass-surface footer-pill">
             <p className="footer-text">BriefReady by BuildOps</p>
             <p className="privacy-note">
-              Theme: {theme.charAt(0).toUpperCase() + theme.slice(1)} · Font: DotGothic16
+              Theme: {theme.charAt(0).toUpperCase() + theme.slice(1)} · Font: Oxanium + Chakra Petch
             </p>
           </div>
         </div>

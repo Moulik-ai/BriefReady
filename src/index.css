@@ -1,135 +1,143 @@
+/* Practive-inspired Industrial / Architectural Liquid Glass Themes */
 :root,
 :root[data-theme='light'] {
   color-scheme: light;
 
-  /* Core semantic palette */
-  --blue: #1840E2;
-  --blue-hover: #1233B8;
-  --blue-btn-bg: #1840E2;
-  --blue-btn-hover: #1233B8;
-  --yellow: #FFDF3F;
-  --yellow-hover: #F5D220;
-  --ink: #0E1430;
-  --ink-muted: #2F3859;
-  --paper: #FFFFFF;
-  --mist: #EDF1FC;
-  --line: rgba(14, 20, 48, 0.16);
-  --confirmed: #0F6A3F;
-  --confirmed-bg: rgba(15, 106, 63, 0.12);
-  --unclear: #8A5300;
-  --unclear-bg: rgba(255, 223, 63, 0.28);
-  --missing: #B42318;
-  --missing-bg: rgba(180, 35, 24, 0.11);
-  --excluded-bg: rgba(14, 20, 48, 0.08);
+  --blue: #C93B00;
+  --blue-hover: #A83000;
+  --blue-btn-bg: #111318;
+  --blue-btn-hover: #242833;
+  --yellow: #FF6B2B;
+  --yellow-hover: #FF7F47;
+  --accent-ink: #0B0D11;
+  --ink: #111318;
+  --ink-muted: #464C5B;
+  --paper: #F4F5F7;
+  --mist: #E6E9EE;
+  --line: rgba(17, 19, 24, 0.16);
+  --confirmed: #0E6B47;
+  --confirmed-bg: rgba(14, 107, 71, 0.11);
+  --unclear: #944400;
+  --unclear-bg: rgba(255, 107, 43, 0.16);
+  --missing: #B91C1C;
+  --missing-bg: rgba(185, 28, 28, 0.11);
+  --excluded-bg: rgba(17, 19, 24, 0.08);
 
-  /* Liquid Glass tokens (Light) */
-  --bg-canvas: linear-gradient(155deg, #DCE7FF 0%, #EEF3FF 36%, #E7EEFF 68%, #FFF7D6 100%);
-  --orb-1: rgba(24, 64, 226, 0.42);
-  --orb-2: rgba(56, 189, 248, 0.36);
-  --orb-3: rgba(255, 223, 63, 0.42);
-  --orb-4: rgba(129, 140, 248, 0.3);
+  --bg-canvas: linear-gradient(155deg, #F6F7F9 0%, #E7EAEE 48%, #ECEEF2 78%, #FBECE5 100%);
+  --orb-1: rgba(255, 107, 43, 0.24);
+  --orb-2: rgba(17, 19, 24, 0.12);
+  --orb-3: rgba(148, 163, 184, 0.34);
+  --orb-4: rgba(255, 107, 43, 0.16);
 
-  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.34) 100%);
-  --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(242, 246, 255, 0.52) 100%);
-  --glass-bg-hero: linear-gradient(145deg, rgba(24, 64, 226, 0.78) 0%, rgba(36, 78, 242, 0.58) 60%, rgba(56, 104, 255, 0.5) 100%);
-  --glass-bg-note: linear-gradient(145deg, rgba(255, 232, 102, 0.86) 0%, rgba(255, 214, 48, 0.68) 100%);
-  --glass-bg-nav: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(244, 247, 255, 0.5) 100%);
-  --glass-bg-input: rgba(255, 255, 255, 0.6);
-  --glass-bg-control: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42));
-  --glass-border: rgba(255, 255, 255, 0.82);
-  --glass-border-outer: rgba(14, 20, 48, 0.14);
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(242, 244, 247, 0.44) 100%);
+  --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(235, 238, 243, 0.62) 100%);
+  --glass-bg-hero: linear-gradient(145deg, rgba(17, 19, 24, 0.9) 0%, rgba(26, 30, 38, 0.82) 60%, rgba(44, 28, 24, 0.84) 100%);
+  --glass-bg-note: linear-gradient(145deg, rgba(255, 118, 56, 0.92) 0%, rgba(245, 92, 28, 0.8) 100%);
+  --glass-bg-nav: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(240, 242, 246, 0.56) 100%);
+  --glass-bg-input: rgba(255, 255, 255, 0.72);
+  --glass-bg-control: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(236, 239, 244, 0.55));
+  --glass-border: rgba(255, 255, 255, 0.86);
+  --glass-border-outer: rgba(17, 19, 24, 0.18);
   --glass-specular: rgba(255, 255, 255, 0.96);
-  --glass-inner-shadow: rgba(24, 64, 226, 0.1);
-  --glass-shadow: 0 20px 48px rgba(14, 20, 48, 0.12), 0 4px 12px rgba(24, 64, 226, 0.08);
-  --glass-shadow-hover: 0 26px 56px rgba(14, 20, 48, 0.18), 0 6px 16px rgba(24, 64, 226, 0.14);
-  --glass-blur: 24px;
-  --glass-sat: 190%;
-  --band-fade: rgba(255, 255, 255, 0.22);
-  --skeleton-base: rgba(14, 20, 48, 0.08);
-  --skeleton-shine: rgba(255, 255, 255, 0.75);
-  --hl-confirmed-bg: rgba(255, 223, 63, 0.82);
-  --hl-unclear-bg: rgba(255, 223, 63, 0.24);
-  --row-hover: rgba(24, 64, 226, 0.07);
-  --row-active: rgba(24, 64, 226, 0.14);
-  --focus-ring: #1840E2;
-  --hero-text: #FFFFFF;
-  --hero-sub: rgba(255, 255, 255, 0.92);
-  --note-ink: #0E1430;
-  --sheen-color: rgba(255, 255, 255, 0.5);
+  --glass-inner-shadow: rgba(17, 19, 24, 0.08);
+  --glass-shadow: 0 20px 44px rgba(17, 19, 24, 0.1), 0 2px 8px rgba(17, 19, 24, 0.06);
+  --glass-shadow-hover: 0 26px 56px rgba(17, 19, 24, 0.18), 0 6px 18px rgba(255, 107, 43, 0.1);
+  --glass-blur: 22px;
+  --glass-sat: 165%;
+  --band-fade: rgba(17, 19, 24, 0.06);
+  --skeleton-base: rgba(17, 19, 24, 0.08);
+  --skeleton-shine: rgba(255, 255, 255, 0.82);
+  --hl-confirmed-bg: rgba(14, 107, 71, 0.14);
+  --hl-unclear-bg: rgba(255, 107, 43, 0.18);
+  --row-hover: rgba(17, 19, 24, 0.05);
+  --row-active: rgba(255, 107, 43, 0.12);
+  --focus-ring: #C93B00;
+  --hero-text: #F8F9FB;
+  --hero-sub: rgba(226, 230, 238, 0.88);
+  --note-ink: #0B0D11;
+  --note-tag-confirmed: #052E1E;
+  --note-tag-unclear: #111318;
+  --sheen-color: rgba(255, 255, 255, 0.44);
+  --btn-primary-ink: #FFFFFF;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --blue: #5B7CFF;
-  --blue-hover: #7692FF;
-  --blue-btn-bg: #2B54E8;
-  --blue-btn-hover: #3B63F5;
-  --yellow: #FFDF3F;
-  --yellow-hover: #FFE870;
-  --ink: #EEF2FF;
-  --ink-muted: #B6C2E8;
-  --paper: #0F172A;
-  --mist: #16213E;
-  --line: rgba(219, 230, 255, 0.18);
+  --blue: #FF783D;
+  --blue-hover: #FF9060;
+  --blue-btn-bg: #FF6B2B;
+  --blue-btn-hover: #FF824D;
+  --yellow: #FF6B2B;
+  --yellow-hover: #FF854F;
+  --accent-ink: #0B0D11;
+  --ink: #F2F4F8;
+  --ink-muted: #A5AEBF;
+  --paper: #12151B;
+  --mist: #191D26;
+  --line: rgba(226, 232, 240, 0.16);
   --confirmed: #4ADE80;
-  --confirmed-bg: rgba(74, 222, 128, 0.14);
-  --unclear: #FFD166;
-  --unclear-bg: rgba(255, 209, 102, 0.14);
-  --missing: #FF7B7B;
-  --missing-bg: rgba(255, 123, 123, 0.14);
-  --excluded-bg: rgba(238, 242, 255, 0.08);
+  --confirmed-bg: rgba(74, 222, 128, 0.13);
+  --unclear: #FF9E64;
+  --unclear-bg: rgba(255, 107, 43, 0.16);
+  --missing: #FF6B6B;
+  --missing-bg: rgba(255, 107, 107, 0.14);
+  --excluded-bg: rgba(226, 232, 240, 0.08);
 
-  --bg-canvas: linear-gradient(155deg, #070C1B 0%, #0E1730 42%, #131B3A 76%, #0B1224 100%);
-  --orb-1: rgba(59, 102, 255, 0.45);
-  --orb-2: rgba(14, 165, 233, 0.34);
-  --orb-3: rgba(168, 85, 247, 0.28);
-  --orb-4: rgba(255, 223, 63, 0.2);
+  --bg-canvas: linear-gradient(155deg, #0B0D11 0%, #13171F 48%, #181C24 78%, #1E1310 100%);
+  --orb-1: rgba(255, 107, 43, 0.24);
+  --orb-2: rgba(56, 189, 248, 0.18);
+  --orb-3: rgba(148, 163, 184, 0.14);
+  --orb-4: rgba(255, 107, 43, 0.14);
 
-  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%);
-  --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(28, 40, 74, 0.48) 100%);
-  --glass-bg-hero: linear-gradient(145deg, rgba(36, 70, 214, 0.52) 0%, rgba(26, 46, 122, 0.44) 60%, rgba(76, 46, 148, 0.36) 100%);
-  --glass-bg-note: linear-gradient(145deg, rgba(255, 223, 63, 0.22) 0%, rgba(255, 198, 46, 0.1) 100%);
-  --glass-bg-nav: linear-gradient(135deg, rgba(22, 34, 68, 0.72) 0%, rgba(14, 23, 46, 0.56) 100%);
-  --glass-bg-input: rgba(9, 15, 32, 0.56);
-  --glass-bg-control: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
-  --glass-border: rgba(255, 255, 255, 0.24);
-  --glass-border-outer: rgba(180, 200, 255, 0.2);
-  --glass-specular: rgba(255, 255, 255, 0.42);
-  --glass-inner-shadow: rgba(0, 0, 0, 0.38);
-  --glass-shadow: 0 24px 56px rgba(0, 0, 0, 0.46), 0 4px 16px rgba(24, 64, 226, 0.18);
-  --glass-shadow-hover: 0 30px 68px rgba(0, 0, 0, 0.58), 0 8px 24px rgba(91, 124, 255, 0.26);
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(18, 21, 28, 0.56) 100%);
+  --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(22, 26, 34, 0.72) 100%);
+  --glass-bg-hero: linear-gradient(145deg, rgba(24, 28, 36, 0.84) 0%, rgba(16, 19, 26, 0.78) 65%, rgba(48, 24, 16, 0.62) 100%);
+  --glass-bg-note: linear-gradient(145deg, rgba(255, 107, 43, 0.22) 0%, rgba(24, 28, 36, 0.72) 100%);
+  --glass-bg-nav: linear-gradient(135deg, rgba(20, 24, 32, 0.82) 0%, rgba(12, 14, 20, 0.7) 100%);
+  --glass-bg-input: rgba(10, 12, 16, 0.66);
+  --glass-bg-control: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-border-outer: rgba(255, 255, 255, 0.14);
+  --glass-specular: rgba(255, 255, 255, 0.28);
+  --glass-inner-shadow: rgba(0, 0, 0, 0.55);
+  --glass-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 107, 43, 0.06);
+  --glass-shadow-hover: 0 30px 68px rgba(0, 0, 0, 0.66), 0 0 24px rgba(255, 107, 43, 0.18);
   --glass-blur: 24px;
-  --glass-sat: 175%;
-  --band-fade: rgba(255, 255, 255, 0.04);
-  --skeleton-base: rgba(255, 255, 255, 0.08);
-  --skeleton-shine: rgba(255, 255, 255, 0.22);
-  --hl-confirmed-bg: rgba(255, 223, 63, 0.26);
-  --hl-unclear-bg: rgba(255, 209, 102, 0.12);
-  --row-hover: rgba(91, 124, 255, 0.14);
-  --row-active: rgba(91, 124, 255, 0.24);
-  --focus-ring: #FFDF3F;
+  --glass-sat: 165%;
+  --band-fade: rgba(255, 255, 255, 0.045);
+  --skeleton-base: rgba(255, 255, 255, 0.07);
+  --skeleton-shine: rgba(255, 255, 255, 0.2);
+  --hl-confirmed-bg: rgba(74, 222, 128, 0.16);
+  --hl-unclear-bg: rgba(255, 107, 43, 0.16);
+  --row-hover: rgba(255, 255, 255, 0.06);
+  --row-active: rgba(255, 107, 43, 0.18);
+  --focus-ring: #FF783D;
   --hero-text: #FFFFFF;
-  --hero-sub: rgba(235, 241, 255, 0.9);
-  --note-ink: #FFF8D6;
-  --sheen-color: rgba(255, 255, 255, 0.22);
+  --hero-sub: rgba(214, 220, 232, 0.88);
+  --note-ink: #FFF5EE;
+  --note-tag-confirmed: #4ADE80;
+  --note-tag-unclear: #FF9E64;
+  --sheen-color: rgba(255, 255, 255, 0.18);
+  --btn-primary-ink: #0B0D11;
 }
 
-/* Knight mode: ultra-deep obsidian low-glare night mode with moonlight silver & indigo glass */
+/* Knight mode: Ultra-deep Carbon Cyber-Tech (Cyan + Graphite) */
 :root[data-theme='knight'] {
   color-scheme: dark;
 
-  --blue: #818CF8;
-  --blue-hover: #A5B4FC;
-  --blue-btn-bg: #4338CA;
-  --blue-btn-hover: #4F46E5;
-  --yellow: #FBBF24;
-  --yellow-hover: #FCD34D;
-  --ink: #E2E8FF;
-  --ink-muted: #8FA0CC;
-  --paper: #04060D;
-  --mist: #080C18;
-  --line: rgba(165, 180, 252, 0.16);
+  --blue: #22D3EE;
+  --blue-hover: #67E8F9;
+  --blue-btn-bg: #22D3EE;
+  --blue-btn-hover: #67E8F9;
+  --yellow: #22D3EE;
+  --yellow-hover: #67E8F9;
+  --accent-ink: #04060A;
+  --ink: #E5EDF8;
+  --ink-muted: #8896AE;
+  --paper: #05070B;
+  --mist: #090C12;
+  --line: rgba(148, 163, 184, 0.18);
   --confirmed: #34D399;
   --confirmed-bg: rgba(52, 211, 153, 0.12);
   --unclear: #FBBF24;
@@ -138,50 +146,54 @@
   --missing-bg: rgba(251, 113, 133, 0.12);
   --excluded-bg: rgba(148, 163, 184, 0.08);
 
-  --bg-canvas: linear-gradient(160deg, #020308 0%, #050814 48%, #09061A 82%, #02040A 100%);
-  --orb-1: rgba(99, 102, 241, 0.28);
-  --orb-2: rgba(56, 189, 248, 0.18);
-  --orb-3: rgba(192, 132, 252, 0.2);
-  --orb-4: rgba(251, 191, 36, 0.1);
+  --bg-canvas: linear-gradient(160deg, #030407 0%, #070A10 50%, #050B12 82%, #020305 100%);
+  --orb-1: rgba(34, 211, 238, 0.18);
+  --orb-2: rgba(56, 189, 248, 0.12);
+  --orb-3: rgba(100, 116, 139, 0.14);
+  --orb-4: rgba(255, 107, 43, 0.08);
 
-  --glass-bg: linear-gradient(135deg, rgba(165, 180, 252, 0.08) 0%, rgba(12, 16, 32, 0.42) 100%);
-  --glass-bg-strong: linear-gradient(135deg, rgba(165, 180, 252, 0.12) 0%, rgba(8, 11, 24, 0.62) 100%);
-  --glass-bg-hero: linear-gradient(145deg, rgba(30, 34, 88, 0.56) 0%, rgba(10, 14, 34, 0.64) 65%, rgba(44, 24, 78, 0.42) 100%);
-  --glass-bg-note: linear-gradient(145deg, rgba(251, 191, 36, 0.14) 0%, rgba(14, 18, 38, 0.58) 100%);
-  --glass-bg-nav: linear-gradient(135deg, rgba(8, 11, 24, 0.84) 0%, rgba(4, 6, 14, 0.72) 100%);
-  --glass-bg-input: rgba(2, 4, 12, 0.76);
-  --glass-bg-control: linear-gradient(135deg, rgba(165, 180, 252, 0.12), rgba(165, 180, 252, 0.04));
-  --glass-border: rgba(199, 210, 254, 0.22);
-  --glass-border-outer: rgba(129, 140, 248, 0.18);
-  --glass-specular: rgba(224, 231, 255, 0.34);
-  --glass-inner-shadow: rgba(0, 0, 0, 0.7);
-  --glass-shadow: 0 28px 64px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(129, 140, 248, 0.08);
-  --glass-shadow-hover: 0 32px 76px rgba(0, 0, 0, 0.85), 0 0 28px rgba(129, 140, 248, 0.22);
-  --glass-blur: 28px;
-  --glass-sat: 160%;
-  --band-fade: rgba(129, 140, 248, 0.03);
-  --skeleton-base: rgba(165, 180, 252, 0.07);
-  --skeleton-shine: rgba(224, 231, 255, 0.18);
-  --hl-confirmed-bg: rgba(251, 191, 36, 0.2);
-  --hl-unclear-bg: rgba(251, 191, 36, 0.1);
-  --row-hover: rgba(129, 140, 248, 0.12);
-  --row-active: rgba(129, 140, 248, 0.22);
-  --focus-ring: #A5B4FC;
-  --hero-text: #F5F7FF;
-  --hero-sub: rgba(210, 220, 255, 0.84);
-  --note-ink: #FEF3C7;
-  --sheen-color: rgba(224, 231, 255, 0.18);
+  --glass-bg: linear-gradient(135deg, rgba(148, 163, 184, 0.08) 0%, rgba(8, 11, 16, 0.56) 100%);
+  --glass-bg-strong: linear-gradient(135deg, rgba(148, 163, 184, 0.12) 0%, rgba(6, 9, 14, 0.76) 100%);
+  --glass-bg-hero: linear-gradient(145deg, rgba(10, 15, 24, 0.88) 0%, rgba(6, 9, 14, 0.84) 65%, rgba(8, 30, 38, 0.56) 100%);
+  --glass-bg-note: linear-gradient(145deg, rgba(34, 211, 238, 0.14) 0%, rgba(8, 12, 18, 0.76) 100%);
+  --glass-bg-nav: linear-gradient(135deg, rgba(8, 11, 16, 0.88) 0%, rgba(4, 6, 9, 0.78) 100%);
+  --glass-bg-input: rgba(3, 5, 8, 0.82);
+  --glass-bg-control: linear-gradient(135deg, rgba(148, 163, 184, 0.1), rgba(148, 163, 184, 0.03));
+  --glass-border: rgba(203, 213, 225, 0.2);
+  --glass-border-outer: rgba(34, 211, 238, 0.18);
+  --glass-specular: rgba(226, 232, 240, 0.28);
+  --glass-inner-shadow: rgba(0, 0, 0, 0.78);
+  --glass-shadow: 0 28px 64px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(34, 211, 238, 0.08);
+  --glass-shadow-hover: 0 32px 76px rgba(0, 0, 0, 0.9), 0 0 26px rgba(34, 211, 238, 0.2);
+  --glass-blur: 26px;
+  --glass-sat: 150%;
+  --band-fade: rgba(34, 211, 238, 0.04);
+  --skeleton-base: rgba(148, 163, 184, 0.08);
+  --skeleton-shine: rgba(226, 232, 240, 0.18);
+  --hl-confirmed-bg: rgba(52, 211, 153, 0.15);
+  --hl-unclear-bg: rgba(251, 191, 36, 0.14);
+  --row-hover: rgba(34, 211, 238, 0.08);
+  --row-active: rgba(34, 211, 238, 0.16);
+  --focus-ring: #22D3EE;
+  --hero-text: #F2F7FF;
+  --hero-sub: rgba(198, 214, 235, 0.84);
+  --note-ink: #ECFEFF;
+  --note-tag-confirmed: #34D399;
+  --note-tag-unclear: #FBBF24;
+  --sheen-color: rgba(103, 232, 249, 0.16);
+  --btn-primary-ink: #04060A;
 }
 
 :root {
-  --font-ui: 'DotGothic16', ui-monospace, 'Cascadia Mono', 'Courier New', monospace;
-  --font-quote: 'DotGothic16', ui-monospace, 'Cascadia Mono', 'Courier New', monospace;
+  --font-display: 'Oxanium', 'Chakra Petch', system-ui, sans-serif;
+  --font-ui: 'Chakra Petch', 'Oxanium', system-ui, -apple-system, sans-serif;
+  --font-quote: 'Chakra Petch', system-ui, sans-serif;
 
   --size-14: 14px;
   --size-16: 16px;
   --size-20: 20px;
   --size-28: 28px;
-  --size-hero: clamp(34px, 5.4vw, 64px);
+  --size-hero: clamp(38px, 5.8vw, 68px);
 
   --space-1: 8px;
   --space-2: 16px;
@@ -191,13 +203,14 @@
   --space-6: 48px;
   --space-8: 64px;
 
-  --radius-control: 14px;
-  --radius-panel: 24px;
-  --radius-pill: 999px;
-  --radius-note: 20px;
+  /* Sharp, architectural Practive-inspired geometry */
+  --radius-control: 6px;
+  --radius-panel: 12px;
+  --radius-pill: 6px;
+  --radius-note: 6px;
   --max-width: 1120px;
-  --motion: 200ms cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-slow: 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  --motion: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-slow: 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -210,7 +223,7 @@ html {
   scroll-behavior: smooth;
   font-family: var(--font-ui);
   font-size: var(--size-16);
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink);
   background: var(--bg-canvas);
   background-attachment: fixed;
@@ -236,6 +249,12 @@ ul,
 ol,
 figure {
   margin: 0;
+}
+
+h1,
+h2,
+.wordmark {
+  font-family: var(--font-display);
 }
 
 button,
@@ -275,10 +294,10 @@ a {
   z-index: 120;
   padding: var(--space-1) var(--space-2);
   background: var(--yellow);
-  color: #0E1430;
+  color: var(--accent-ink);
   font-weight: 700;
   font-size: var(--size-14);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   text-decoration: none;
   transition: top var(--motion);
 }

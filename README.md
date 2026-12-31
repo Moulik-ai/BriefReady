@@ -11,7 +11,7 @@ Built for freelancers and small delivery teams. Everything runs locally in the b
 - **Language:** TypeScript 7 (`verbatimModuleSyntax`, `erasableSyntaxOnly`, `noUnusedLocals`, `noUnusedParameters`)
 - **Linting:** Oxlint
 - **Tests:** Vitest
-- **Styling:** Plain CSS with custom properties, Liquid Glass frosted surfaces (`backdrop-filter`), Light / Dark / Knight themes (in React state only), scroll & view animations (respecting `prefers-reduced-motion`), and `DotGothic16` font across the entire site (with monospace fallback)
+- **Styling:** Plain CSS with custom properties, Liquid Glass frosted surfaces (`backdrop-filter`), Light / Dark / Knight industrial-architectural themes (in React state only), scroll & view animations (respecting `prefers-reduced-motion`), and `Oxanium` + `Chakra Petch` fonts (matching the square, hi-tech geometric style of Practive)
 
 ## Architecture
 
