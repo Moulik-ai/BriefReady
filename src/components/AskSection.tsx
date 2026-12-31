@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type {
   BookingChoice,
   EngineState,
@@ -30,6 +30,7 @@ export default function AskSection({
   onMoveQuestion,
   onApproveChange,
 }: AskSectionProps) {
+  const replyInputRef = useRef<HTMLTextAreaElement>(null)
   const [selectedQuestionId, setSelectedQuestionId] = useState('')
   const [bookingChoice, setBookingChoice] = useState<BookingChoice>('other')
   const [replyText, setReplyText] = useState('')
@@ -171,6 +172,7 @@ export default function AskSection({
                           setSelectedQuestionId(q.id)
                           setReplyText('')
                           setBookingChoice('other')
+                          window.setTimeout(() => replyInputRef.current?.focus(), 0)
                         }}
                       >
                         Reply
@@ -276,6 +278,7 @@ export default function AskSection({
                   </label>
                   <textarea
                     id="client-reply-text"
+                    ref={replyInputRef}
                     className="reply-textarea"
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}

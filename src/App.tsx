@@ -33,12 +33,16 @@ export default function App() {
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
   const [briefDraft, setBriefDraft] = useState<string | null>(null)
   const [checkedIds, setCheckedIds] = useState<Set<string>>(() => new Set())
+  const [liveAnnouncement, setLiveAnnouncement] = useState('')
   const pasteInputRef = useRef<HTMLTextAreaElement>(null)
 
   const derived = deriveBrief(engineState)
 
   function scrollToSection(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
   }
 
   function handlePasteFocus() {
@@ -62,18 +66,25 @@ export default function App() {
     setSelectedItemId(null)
     setBriefDraft(null)
     setCheckedIds(new Set())
+    setLiveAnnouncement(
+      `Reviewed request: ${nextState.items.length} details found and ${nextState.questions.length} open questions.`,
+    )
     scrollToSection('review')
   }
 
   function handleLoadExample() {
     setDraftText(SAMPLE_MESSAGE)
     setPasteError(null)
-    setEngineState(analyzeRequest(SAMPLE_MESSAGE))
+    const nextState = analyzeRequest(SAMPLE_MESSAGE)
+    setEngineState(nextState)
     setHasReviewed(true)
     setExampleLoaded(true)
     setSelectedItemId(null)
     setBriefDraft(null)
     setCheckedIds(new Set())
+    setLiveAnnouncement(
+      `Loaded football academy example: ${nextState.items.length} details found and ${nextState.questions.length} open questions.`,
+    )
     scrollToSection('review')
   }
 
@@ -86,6 +97,7 @@ export default function App() {
     setSelectedItemId(null)
     setBriefDraft(null)
     setCheckedIds(new Set())
+    setLiveAnnouncement('Cleared message, review table, questions, and brief.')
     scrollToSection('top')
   }
 
@@ -112,6 +124,7 @@ export default function App() {
   function handleApproveChange(proposal: ProposedChange) {
     setEngineState((prev) => applyProposedChange(prev, proposal))
     setBriefDraft(null)
+    setLiveAnnouncement(`Approved change: ${proposal.summary}`)
   }
 
   function handleToggleCheck(itemId: string) {
@@ -128,6 +141,9 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <div className="sr-only" role="status" aria-live="polite">
+        {liveAnnouncement}
+      </div>
 
       <header className="site-header">
         <div className="container header-inner">

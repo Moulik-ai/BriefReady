@@ -87,7 +87,7 @@
   font-size: var(--size-14);
   font-weight: 500;
   color: var(--ink);
-  padding: 4px 0;
+  padding: 6px 2px;
   border-bottom: 2px solid transparent;
   transition: border-color var(--motion), color var(--motion);
 }
@@ -243,6 +243,8 @@
 .hl {
   font-family: var(--font-quote);
   font-style: italic;
+  font-size: inherit;
+  line-height: inherit;
   border-radius: 2px;
   padding: 1px 2px;
   cursor: pointer;
@@ -312,6 +314,7 @@
   margin-left: 4px;
   vertical-align: baseline;
   white-space: nowrap;
+  user-select: none;
 }
 
 .tag-confirmed {
@@ -502,14 +505,24 @@
   align-items: center;
 }
 
+.manual-add-row .field-input {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
 .field-select,
 .field-input {
+  max-width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
   background: var(--paper);
   font-size: var(--size-14);
   transition: border-color var(--motion);
+}
+
+#reply-question-select {
+  width: 100%;
 }
 
 .field-select:focus-visible,
@@ -595,7 +608,7 @@
 
 .detail-input {
   width: 100%;
-  min-width: 160px;
+  min-width: 140px;
   padding: 6px 8px;
   border: 1px solid transparent;
   border-radius: var(--radius-control);

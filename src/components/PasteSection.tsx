@@ -44,7 +44,9 @@ export default function PasteSection({
             onChange={(e) => onDraftChange(e.target.value)}
             placeholder="Paste what the client sent you..."
             aria-invalid={error !== null || overLimit}
-            aria-describedby="paste-meta-info paste-error"
+            aria-describedby={
+              error ? 'paste-meta-info paste-error' : 'paste-meta-info'
+            }
           />
 
           <div className="paste-meta" id="paste-meta-info">

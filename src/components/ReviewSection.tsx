@@ -281,6 +281,7 @@ export default function ReviewSection({
                         return (
                           <tr
                             key={item.id}
+                            data-selected={active ? 'true' : undefined}
                             className={
                               active
                                 ? 'review-row review-row-active'
