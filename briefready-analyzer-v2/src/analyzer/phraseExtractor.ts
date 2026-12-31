@@ -1,4 +1,3 @@
-```typescript
 import features from "../data/rules/features.json";
 import vagueTerms from "../data/rules/vagueTerms.json";
 import deadlines from "../data/rules/deadlinePatterns.json";
@@ -136,4 +135,3 @@ export function extractPhrases(request: string): ExtractedPhrase[] {
       signal: signalFor(request, item)
     }));
 }
-```
