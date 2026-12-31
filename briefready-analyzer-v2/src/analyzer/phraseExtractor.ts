@@ -63,6 +63,11 @@ export function extractPhrases(request: string): ExtractedPhrase[] {
     });
 
   return [...items, ...owners]
-    .sort((a, b) => a.startIndex - b.startIndex)
-    .map((item) => ({ ...item, signal: signalFor(request, item) }));
-}
+  .sort((a, b) => a.startIndex - b.startIndex)
+  .map((item, index) => ({
+    ...item,
+    id: `phrase-${index + 1}`,
+    signal: signalFor(request, item) === "uncertain"
+      ? "tentative"
+      : signalFor(request, item)
+  }));
