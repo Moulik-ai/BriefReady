@@ -1,9 +1,17 @@
-export type PhraseSignal = "positive" | "negative" | "uncertain" | "vague";
+export type PhraseSignal =
+  | "positive"
+  | "negative"
+  | "tentative"
+  | "vague"
+  | "ambiguous";
+
+export type Signal = PhraseSignal;
 
 export interface ExtractedPhrase {
+  id: string;
   phrase: string;
   category: string;
   startIndex: number;
-  endIndex: number; 
+  endIndex: number;
   signal: PhraseSignal;
 }
