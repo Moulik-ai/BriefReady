@@ -1,6 +1,11 @@
-export type {
-  ExtractedPhrase,
+import type {
+  ExtractedPhrase as CoreExtractedPhrase,
   PhraseSignal
 } from "../types";
 
-export type Signal = import("../types").PhraseSignal;
+// Intermediate matches do not need IDs.
+// IDs are assigned by phraseExtractor.ts.
+export type Signal = PhraseSignal;
+
+export type ExtractedPhrase =
+  Omit<CoreExtractedPhrase, "id">;
