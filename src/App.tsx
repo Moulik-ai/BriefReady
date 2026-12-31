@@ -17,6 +17,7 @@ import {
   updateItem,
   validateInput,
 } from './engine'
+import { useLiveSpotlight } from './utils/useLiveSpotlight'
 import { useScrollMotion } from './utils/useScrollMotion'
 
 type ThemeMode = 'light' | 'dark' | 'knight'
@@ -65,6 +66,7 @@ export default function App() {
   const analyzeTimerRef = useRef<number | null>(null)
   const themeTimerRef = useRef<number | null>(null)
 
+  useLiveSpotlight(theme)
   const { scrollProgress, scrollY, activeSection } = useScrollMotion()
   const derived = deriveBrief(engineState)
 
@@ -240,12 +242,14 @@ export default function App() {
       <div className="ambient-canvas" aria-hidden="true">
         <div className="aurora-layer aurora-a" />
         <div className="aurora-layer aurora-b" />
+        <div className="live-spotlight" />
         <div className="ambient-orb orb-1" />
         <div className="ambient-orb orb-2" />
         <div className="ambient-orb orb-3" />
         <div className="ambient-orb orb-4" />
         <div className="ambient-grid" />
       </div>
+      <div className="live-reflection" aria-hidden="true" />
 
       <a className="skip-link" href="#main">
         Skip to content

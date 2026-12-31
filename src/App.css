@@ -59,6 +59,44 @@
   animation: auroraWaveB 28s linear infinite;
 }
 
+/* Gemini-style Live Hovering Spotlight (morphs color every 1s) */
+.live-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      520px circle at var(--spot-x, 50%) var(--spot-y, 26%),
+      color-mix(in srgb, var(--spot-c1) calc(var(--spot-alpha) * 100%), transparent) 0%,
+      color-mix(in srgb, var(--spot-c2) calc(var(--spot-alpha) * 68%), transparent) 34%,
+      color-mix(in srgb, var(--spot-c3) calc(var(--spot-alpha) * 32%), transparent) 60%,
+      transparent 78%
+    );
+  filter: blur(36px);
+  will-change: background;
+}
+
+/* Floating top-layer specular reflection mimicking Gemini AI live light sheen */
+.live-reflection {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: var(--spot-blend);
+  background:
+    radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 26%),
+      color-mix(in srgb, var(--spot-c1) calc(var(--spot-reflect-alpha) * 100%), transparent) 0%,
+      color-mix(in srgb, var(--spot-c2) calc(var(--spot-reflect-alpha) * 55%), transparent) 42%,
+      transparent 74%
+    ),
+    radial-gradient(
+      260px circle at calc(100% - var(--spot-x, 50%)) calc(100% - var(--spot-y, 26%)),
+      color-mix(in srgb, var(--spot-c3) calc(var(--spot-reflect-alpha) * 62%), transparent) 0%,
+      transparent 70%
+    );
+}
+
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
@@ -241,12 +279,19 @@
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: radial-gradient(
-    420px circle at var(--mx, 20%) var(--my, 15%),
-    var(--sheen-color),
-    transparent 55%
-  );
-  opacity: 0.42;
+  background:
+    radial-gradient(
+      420px circle at var(--mx, 20%) var(--my, 15%),
+      var(--sheen-color),
+      transparent 55%
+    ),
+    radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 26%),
+      color-mix(in srgb, var(--spot-c1) 14%, transparent),
+      color-mix(in srgb, var(--spot-c2) 8%, transparent) 45%,
+      transparent 72%
+    );
+  opacity: 0.65;
   transition: opacity var(--motion);
 }
 
@@ -307,7 +352,7 @@
 .scroll-progress-bar {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--blue), var(--yellow));
+  background: linear-gradient(90deg, var(--spot-c1), var(--spot-c2), var(--spot-c3));
   transform-origin: 0 50%;
   will-change: transform;
 }
@@ -575,11 +620,18 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    520px circle at var(--mx, 18%) var(--my, 15%),
-    rgba(255, 255, 255, 0.28),
-    transparent 58%
-  );
+  background:
+    radial-gradient(
+      520px circle at var(--mx, 18%) var(--my, 15%),
+      rgba(255, 255, 255, 0.24),
+      transparent 58%
+    ),
+    radial-gradient(
+      460px circle at var(--spot-x, 50%) var(--spot-y, 26%),
+      color-mix(in srgb, var(--spot-c1) 28%, transparent),
+      color-mix(in srgb, var(--spot-c2) 18%, transparent) 44%,
+      transparent 72%
+    );
   pointer-events: none;
 }
 
