@@ -1,17 +1,6 @@
-export type PhraseSignal =
-  | "positive"
-  | "negative"
-  | "tentative"
-  | "vague"
-  | "ambiguous";
+export type {
+  ExtractedPhrase,
+  PhraseSignal
+} from "../types";
 
-export type Signal = PhraseSignal;
-
-export interface ExtractedPhrase {
-  id: string;
-  phrase: string;
-  category: string;
-  startIndex: number;
-  endIndex: number;
-  signal: PhraseSignal;
-}
+export type Signal = import("../types").PhraseSignal;
