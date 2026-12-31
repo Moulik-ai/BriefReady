@@ -6,7 +6,7 @@ import type {
 
 import { classifyRequirements } from "./classifyRequirements";
 import { detectMissingInformation } from "./detectMissingInformation";
-import { ruleBasedExtractPhrases } from "./ruleBasedExtractor";
+import { extractPhrases } from "../analyzer/phraseExtractor";
 import { generateQuestions } from "../questions/generateQuestions";
 import { buildProjectBrief } from "./buildProjectBrief";
 import { detectContradictions } from "./detectContradictions";
