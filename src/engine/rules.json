@@ -1,0 +1,330 @@
+{
+  "maxLength": 4000,
+  "sampleMessage": "We need a one-page site for our football academy. Show the training schedule and let parents book a trial. I'll send the photos. Can we go live ASAP?",
+  "sampleReplies": [
+    {
+      "id": "A",
+      "label": "Preset A: Callback form",
+      "bookingChoice": "callback",
+      "text": "Just a form. Email the request to our coach. We'll call to confirm."
+    },
+    {
+      "id": "B",
+      "label": "Preset B: Live slot booking",
+      "bookingChoice": "live",
+      "text": "Parents should pick an open slot. Confirm it right away and remove it from the list."
+    }
+  ],
+  "clauseSeparators": [
+    ",\\s+",
+    "\\s+and\\s+",
+    "\\s+but\\s+",
+    "\\s+also\\s+"
+  ],
+  "negationWords": [
+    "\\bno\\b(?!\\s+(?:later|more|less|sooner)\\s+than)",
+    "\\bwithout\\b",
+    "\\bdon['’]t\\s+need\\b",
+    "\\bdo\\s+not\\s+need\\b",
+    "\\bdon['’]t\\s+want\\b",
+    "\\bdo\\s+not\\s+want\\b",
+    "\\bwon['’]t\\s+need\\b",
+    "\\bwill\\s+not\\s+need\\b",
+    "\\bno\\s+need\\s+for\\b",
+    "\\bnot\\s+needed\\b",
+    "\\bnot\\s+required\\b",
+    "\\bexclude\\b",
+    "\\bskip\\b"
+  ],
+  "tentativeWords": [
+    "\\bmaybe\\b",
+    "\\bmight\\b",
+    "\\bif\\s+possible\\b",
+    "\\bpossibly\\b",
+    "\\bperhaps\\b",
+    "\\bhopefully\\b",
+    "\\bnot\\s+sure\\b",
+    "\\bconsidering\\b",
+    "\\bprobably\\b"
+  ],
+  "vagueWords": [
+    "\\basap\\b",
+    "\\bsoon\\b",
+    "\\bas\\s+soon\\s+as\\s+possible\\b",
+    "\\burgent(?:ly)?\\b",
+    "\\beventually\\b",
+    "\\btbd\\b",
+    "\\btbc\\b",
+    "\\bsometime\\b",
+    "\\bat\\s+some\\s+point\\b"
+  ],
+  "patterns": [
+    {
+      "id": "academy-one-page",
+      "category": "page",
+      "regex": "\\b(?:one|single|1)[- ]page\\s+(?:web)?site\\s+for\\s+(?:our|a|the)\\s+(?:[a-z][a-z'-]*\\s+)?academy\\b",
+      "label": "One-page academy website",
+      "topic": "site",
+      "priority": 100
+    },
+    {
+      "id": "one-page-site",
+      "category": "page",
+      "regex": "\\b(?:one|single|1)[- ]page\\s+(?:web)?site\\b",
+      "label": "One-page website",
+      "topic": "site",
+      "priority": 90
+    },
+    {
+      "id": "multi-page-site",
+      "category": "page",
+      "regex": "\\b(\\d+)[- ]page\\s+(?:web)?site\\b",
+      "label": "$1-page website",
+      "topic": "site",
+      "priority": 90
+    },
+    {
+      "id": "generic-site",
+      "category": "page",
+      "regex": "\\b(?:web)?site\\b",
+      "label": "Website",
+      "topic": "site",
+      "priority": 40
+    },
+    {
+      "id": "schedule-owner-statement",
+      "category": "owner",
+      "regex": "\\b(?:i['’]ll|we['’]ll|i\\s+will|we\\s+will|coach\\s+will|our\\s+team\\s+will|the\\s+team\\s+will|staff\\s+will|admin\\s+will|i\\s+can|we\\s+can)\\s+(?:send|provide|supply|update|maintain|manage|upload|share)\\s+(?:the\\s+|our\\s+)?(?:training\\s+)?(?:schedule|timetable|opening\\s+hours)\\b",
+      "label": "Schedule owner specified",
+      "topic": "schedule",
+      "satisfies": "schedule-owner",
+      "priority": 100
+    },
+    {
+      "id": "training-schedule",
+      "category": "feature",
+      "regex": "\\b(?:show|display|list|publish)\\s+(?:the\\s+|our\\s+)?training\\s+schedule\\b",
+      "label": "Display training schedule",
+      "topic": "schedule",
+      "priority": 95
+    },
+    {
+      "id": "schedule-generic",
+      "category": "feature",
+      "regex": "\\b(?:training\\s+)?(?:schedule|timetable|opening\\s+hours)\\b",
+      "label": "Display schedule",
+      "topic": "schedule",
+      "priority": 60
+    },
+    {
+      "id": "book-a-trial",
+      "category": "feature",
+      "regex": "\\bbook\\s+(?:a\\s+)?trial(?:\\s+(?:session|class|lesson))?\\b",
+      "label": "Book a trial",
+      "topic": "booking",
+      "forceUnclear": true,
+      "priority": 95
+    },
+    {
+      "id": "booking-generic",
+      "category": "feature",
+      "regex": "\\b(?:book|booking|reserve|reservation|appointment)s?(?:\\s+(?:a|an|online|classes?|sessions?|slots?|appointments?|tables?))?\\b",
+      "label": "Booking",
+      "topic": "booking",
+      "forceUnclear": true,
+      "priority": 70
+    },
+    {
+      "id": "photo-owner-statement",
+      "category": "content",
+      "regex": "\\b(?:i['’]ll|we['’]ll|i\\s+will|we\\s+will|client\\s+will|our\\s+team\\s+will)\\s+(?:send|provide|supply|share|upload)\\s+(?:the\\s+|our\\s+|all\\s+)?photos\\b",
+      "label": "Client supplies photos",
+      "topic": "photos",
+      "satisfies": "photo-supplier",
+      "priority": 100
+    },
+    {
+      "id": "photo-gallery",
+      "category": "feature",
+      "regex": "\\b(?:photo\\s+)?gallery\\b",
+      "label": "Photo gallery",
+      "topic": "photos",
+      "priority": 80
+    },
+    {
+      "id": "photos-mention",
+      "category": "content",
+      "regex": "\\bphotos\\b",
+      "label": "Photos",
+      "topic": "photos",
+      "priority": 50
+    },
+    {
+      "id": "slot-upkeep-owner",
+      "category": "owner",
+      "regex": "\\b(?:i['’]ll|we['’]ll|i\\s+will|we\\s+will|coach\\s+will|staff\\s+will|admin\\s+will|our\\s+team\\s+will)\\s+(?:keep|update|maintain|manage)\\s+(?:the\\s+|our\\s+)?(?:open\\s+)?slots(?:\\s+up\\s+to\\s+date)?\\b",
+      "label": "Open slot upkeep owner specified",
+      "topic": "slot-upkeep",
+      "satisfies": "slot-upkeep",
+      "priority": 100
+    },
+    {
+      "id": "online-payments",
+      "category": "feature",
+      "regex": "\\b(?:online\\s+)?payments?\\b",
+      "label": "Online payments",
+      "topic": "payments",
+      "priority": 85
+    },
+    {
+      "id": "contact-form",
+      "category": "feature",
+      "regex": "\\bcontact\\s+form\\b",
+      "label": "Contact form",
+      "topic": "contact",
+      "priority": 80
+    },
+    {
+      "id": "blog",
+      "category": "feature",
+      "regex": "\\bblog\\b",
+      "label": "Blog",
+      "topic": "blog",
+      "priority": 75
+    },
+    {
+      "id": "newsletter",
+      "category": "feature",
+      "regex": "\\bnewsletter\\b",
+      "label": "Newsletter",
+      "topic": "newsletter",
+      "priority": 75
+    },
+    {
+      "id": "date-explicit-dmy",
+      "category": "date",
+      "regex": "\\b(?:(?:launch|go\\s+live|ready|live|deliver(?:ed)?|due|deadline)\\s+(?:on|by|before)\\s+)?(\\d{1,2}(?:st|nd|rd|th)?\\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\\s+\\d{4})?)\\b",
+      "label": "$&",
+      "topic": "launch-date",
+      "decisionGroup": "launch-date",
+      "valueGroup": 1,
+      "satisfies": "launch-date",
+      "priority": 95
+    },
+    {
+      "id": "date-explicit-mdy",
+      "category": "date",
+      "regex": "\\b(?:(?:launch|go\\s+live|ready|live|deliver(?:ed)?|due|deadline)\\s+(?:on|by|before)\\s+)?((?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s+\\d{4})?)\\b",
+      "label": "$&",
+      "topic": "launch-date",
+      "decisionGroup": "launch-date",
+      "valueGroup": 1,
+      "satisfies": "launch-date",
+      "priority": 94
+    },
+    {
+      "id": "date-explicit-iso",
+      "category": "date",
+      "regex": "\\b(?:(?:launch|go\\s+live|ready|live|deliver(?:ed)?|due|deadline)\\s+(?:on|by|before)\\s+)?(\\d{4}-\\d{2}-\\d{2})\\b",
+      "label": "$&",
+      "topic": "launch-date",
+      "decisionGroup": "launch-date",
+      "valueGroup": 1,
+      "satisfies": "launch-date",
+      "priority": 95
+    },
+    {
+      "id": "date-vague",
+      "category": "date",
+      "regex": "\\b(ASAP|as soon as possible|soon|urgent(?:ly)?)\\b",
+      "label": "$1",
+      "topic": "launch-date",
+      "decisionGroup": "launch-date",
+      "forceUnclear": true,
+      "satisfies": "launch-date",
+      "priority": 85
+    },
+    {
+      "id": "budget-limit",
+      "category": "limit",
+      "regex": "\\b(?:budget|max(?:imum)?|up\\s+to|limit)\\s+(?:of\\s+|is\\s+)?(?:[£$€₹]\\s?\\d[\\d,]*(?:\\.\\d{1,2})?k?)\\b",
+      "label": "$&",
+      "topic": "budget",
+      "decisionGroup": "budget",
+      "priority": 85
+    },
+    {
+      "id": "page-limit",
+      "category": "limit",
+      "regex": "\\b(?:no\\s+more\\s+than|max(?:imum)?(?:\\s+of)?|at\\s+most|up\\s+to)\\s+(\\d+\\s+pages?)\\b",
+      "label": "Page limit: $1",
+      "topic": "site",
+      "priority": 85
+    }
+  ],
+  "checklist": [
+    {
+      "id": "launch-date",
+      "category": "date",
+      "label": "Target launch date",
+      "relevantTopics": ["site"]
+    },
+    {
+      "id": "schedule-owner",
+      "category": "owner",
+      "label": "Who provides the schedule",
+      "relevantTopics": ["schedule"]
+    },
+    {
+      "id": "photo-supplier",
+      "category": "owner",
+      "label": "Who supplies the photos",
+      "relevantTopics": ["photos"]
+    },
+    {
+      "id": "booking-method",
+      "category": "feature",
+      "label": "Booking method",
+      "relevantTopics": ["booking"]
+    }
+  ],
+  "questionTemplates": {
+    "booking-method": "How should booking work: request a callback, reserve an open slot, or something else?",
+    "slot-upkeep": "Who keeps the open slots up to date?",
+    "launch-date": "What exact launch date are you aiming for?",
+    "launch-date-conflict": "You mentioned two launch dates ($values). Which one applies?",
+    "schedule-owner": "Who provides the training schedule and sends updates?",
+    "photo-supplier": "Who will supply the photos for the site?",
+    "generic-conflict": "You mentioned conflicting details ($values). Which one applies?",
+    "generic-unclear": "Can you confirm what you need for \"$label\"?",
+    "generic-missing": "Can you confirm \"$label\"?"
+  },
+  "weights": {
+    "booking-method": { "tasksAffected": 3, "deadlineRisk": 1 },
+    "slot-upkeep": { "tasksAffected": 2, "deadlineRisk": 0 },
+    "launch-date": { "tasksAffected": 1, "deadlineRisk": 2 },
+    "schedule-owner": { "tasksAffected": 1, "deadlineRisk": 1 },
+    "photo-supplier": { "tasksAffected": 1, "deadlineRisk": 1 },
+    "conflict": { "tasksAffected": 1, "deadlineRisk": 2 },
+    "default-unclear": { "tasksAffected": 1, "deadlineRisk": 0 },
+    "default-missing": { "tasksAffected": 1, "deadlineRisk": 0 }
+  },
+  "bookingOptions": {
+    "callback": {
+      "summary": "Approve callback request flow (no live calendar).",
+      "defaultItems": [
+        { "category": "feature", "label": "Email trial requests to the coach" },
+        { "category": "feature", "label": "Coach calls parents to confirm" }
+      ],
+      "triggersSlotUpkeep": false
+    },
+    "live": {
+      "summary": "Approve live slot reservation and ask who keeps open slots up to date.",
+      "defaultItems": [
+        { "category": "feature", "label": "Parents pick a slot; site confirms instantly" },
+        { "category": "feature", "label": "Hide each slot once booked" }
+      ],
+      "triggersSlotUpkeep": true
+    }
+  }
+}
