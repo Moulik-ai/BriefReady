@@ -3,8 +3,8 @@ import type {
   PhraseSignal
 } from "../types";
 
-// Intermediate matches do not need IDs.
-// IDs are assigned by phraseExtractor.ts.
+// Intermediate matches don't need IDs.
+// IDs are assigned later by phraseExtractor.ts.
 export type Signal = PhraseSignal;
 
 export type ExtractedPhrase =
