@@ -238,6 +238,8 @@ export default function App() {
       style={shellStyle}
     >
       <div className="ambient-canvas" aria-hidden="true">
+        <div className="aurora-layer aurora-a" />
+        <div className="aurora-layer aurora-b" />
         <div className="ambient-orb orb-1" />
         <div className="ambient-orb orb-2" />
         <div className="ambient-orb orb-3" />

@@ -22,6 +22,43 @@
   transition: background 420ms ease;
 }
 
+/* Infinite Theme-Matched Aurora Light Curtains */
+.aurora-layer {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  opacity: var(--aurora-opacity);
+  filter: blur(56px);
+  mix-blend-mode: normal;
+  will-change: transform, opacity;
+  transition: opacity 450ms ease;
+}
+
+.aurora-a {
+  background:
+    radial-gradient(ellipse 46% 32% at 22% 28%, var(--aurora-1) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 28% at 76% 18%, var(--aurora-2) 0%, transparent 74%),
+    radial-gradient(ellipse 52% 26% at 52% 72%, var(--aurora-3) 0%, transparent 76%);
+  animation: auroraFlowA 20s ease-in-out infinite alternate;
+}
+
+.aurora-b {
+  background:
+    conic-gradient(
+      from 210deg at 50% 42%,
+      transparent 0deg,
+      var(--aurora-1) 55deg,
+      transparent 120deg,
+      var(--aurora-2) 195deg,
+      transparent 265deg,
+      var(--aurora-3) 320deg,
+      transparent 360deg
+    );
+  opacity: calc(var(--aurora-opacity) * 0.62);
+  filter: blur(74px);
+  animation: auroraWaveB 28s linear infinite;
+}
+
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
@@ -366,7 +403,7 @@
   font-size: var(--size-14);
   padding: 5px 10px;
   border-radius: var(--radius-pill);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition:
     background-color var(--motion),
     color var(--motion),
@@ -403,7 +440,7 @@
   font-size: var(--size-14);
   line-height: 1.25;
   text-decoration: none;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   overflow: hidden;
   transition:
     transform var(--motion),
@@ -677,7 +714,7 @@
   line-height: inherit;
   border-radius: 4px;
   padding: 2px 5px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   border: 2px solid transparent;
   background: transparent;
   color: var(--ink);
@@ -727,7 +764,7 @@
 }
 
 .note-hl {
-  cursor: default;
+  cursor: var(--cursor-arrow);
   padding: 1px 5px;
   border-radius: 6px;
 }
@@ -1033,7 +1070,7 @@
 
 .review-row {
   transition: background-color var(--motion), box-shadow var(--motion);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
 }
 
 .review-row:hover {
@@ -1214,7 +1251,7 @@
   border-radius: var(--radius-pill);
   background: var(--glass-bg-control);
   font-size: var(--size-14);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   transition: border-color var(--motion), background-color var(--motion), transform var(--motion);
 }
 
@@ -1341,7 +1378,7 @@
   align-items: flex-start;
   gap: var(--space-2);
   padding: 12px 14px;
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   font-size: var(--size-16);
 }
 
@@ -1511,7 +1548,7 @@
 .faq-summary {
   padding-block: var(--space-2);
   font-size: var(--size-20);
-  cursor: pointer;
+  cursor: var(--cursor-pointer);
   list-style: none;
   display: flex;
   justify-content: space-between;
@@ -1636,6 +1673,27 @@
   100% {
     left: 150%;
     opacity: 0;
+  }
+}
+
+@keyframes auroraFlowA {
+  0% {
+    transform: translate3d(-6%, -4%, 0) rotate(-6deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(5%, 6%, 0) rotate(5deg) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-3%, 8%, 0) rotate(10deg) scale(1.05);
+  }
+}
+
+@keyframes auroraWaveB {
+  from {
+    transform: rotate(0deg) scale(1.18);
+  }
+  to {
+    transform: rotate(360deg) scale(1.18);
   }
 }
 

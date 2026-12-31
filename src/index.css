@@ -28,6 +28,10 @@
   --orb-2: rgba(17, 19, 24, 0.12);
   --orb-3: rgba(148, 163, 184, 0.34);
   --orb-4: rgba(255, 107, 43, 0.16);
+  --aurora-1: rgba(255, 107, 43, 0.36);
+  --aurora-2: rgba(148, 163, 184, 0.42);
+  --aurora-3: rgba(251, 146, 60, 0.32);
+  --aurora-opacity: 0.72;
 
   --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(242, 244, 247, 0.44) 100%);
   --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(235, 238, 243, 0.62) 100%);
@@ -89,6 +93,10 @@
   --orb-2: rgba(56, 189, 248, 0.18);
   --orb-3: rgba(148, 163, 184, 0.14);
   --orb-4: rgba(255, 107, 43, 0.14);
+  --aurora-1: rgba(255, 107, 43, 0.38);
+  --aurora-2: rgba(56, 189, 248, 0.32);
+  --aurora-3: rgba(245, 158, 11, 0.24);
+  --aurora-opacity: 0.68;
 
   --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(18, 21, 28, 0.56) 100%);
   --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(22, 26, 34, 0.72) 100%);
@@ -151,6 +159,10 @@
   --orb-2: rgba(56, 189, 248, 0.12);
   --orb-3: rgba(100, 116, 139, 0.14);
   --orb-4: rgba(255, 107, 43, 0.08);
+  --aurora-1: rgba(34, 211, 238, 0.34);
+  --aurora-2: rgba(56, 189, 248, 0.26);
+  --aurora-3: rgba(129, 140, 248, 0.24);
+  --aurora-opacity: 0.72;
 
   --glass-bg: linear-gradient(135deg, rgba(148, 163, 184, 0.08) 0%, rgba(8, 11, 16, 0.56) 100%);
   --glass-bg-strong: linear-gradient(135deg, rgba(148, 163, 184, 0.12) 0%, rgba(6, 9, 14, 0.76) 100%);
@@ -182,6 +194,7 @@
   --note-tag-unclear: #FBBF24;
   --sheen-color: rgba(103, 232, 249, 0.16);
   --btn-primary-ink: #04060A;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 1.5L1.5 13L4.8 9.8L7.4 14.5L9.1 13.6L6.6 8.9L11.2 8.9Z' fill='%23000000' stroke='%2322D3EE' stroke-width='1.05' stroke-linejoin='round'/%3E%3C/svg%3E") 1 1, pointer;
 }
 
 :root {
@@ -211,6 +224,8 @@
   --max-width: 1120px;
   --motion: 180ms cubic-bezier(0.22, 1, 0.36, 1);
   --motion-slow: 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 1.5L1.5 13L4.8 9.8L7.4 14.5L9.1 13.6L6.6 8.9L11.2 8.9Z' fill='%23000000' stroke='%23ffffff' stroke-width='0.9' stroke-linejoin='round'/%3E%3C/svg%3E") 1 1, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 1.5L1.5 13L4.8 9.8L7.4 14.5L9.1 13.6L6.6 8.9L11.2 8.9Z' fill='%23000000' stroke='%23FF6B2B' stroke-width='1.05' stroke-linejoin='round'/%3E%3C/svg%3E") 1 1, pointer;
 }
 
 *,
@@ -227,6 +242,7 @@ html {
   color: var(--ink);
   background: var(--bg-canvas);
   background-attachment: fixed;
+  cursor: var(--cursor-arrow);
   transition: color 300ms ease, background 350ms ease;
 }
 
@@ -237,8 +253,25 @@ body {
   font-size: var(--size-16);
   color: var(--ink);
   background: transparent;
+  cursor: var(--cursor-arrow);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+a,
+button,
+summary,
+select,
+label[class*='booking-option'],
+label[class*='checklist-label'],
+input[type='checkbox'],
+input[type='radio'] {
+  cursor: var(--cursor-pointer);
+}
+
+textarea,
+input[type='text'] {
+  cursor: text;
 }
 
 h1,
