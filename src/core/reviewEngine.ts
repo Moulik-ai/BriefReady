@@ -24,7 +24,7 @@ export function generateBrief(
   const normalizedRequest = request.trim();
 
   const extractor =
-    options.extractor ?? ruleBasedExtractPhrases;
+    options.extractor ?? extractPhrases;
 
   const questionGenerator =
     options.questionGenerator ?? generateQuestions;
