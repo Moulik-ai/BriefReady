@@ -1,6 +1,128 @@
+import { useRef, useState } from 'react'
 import './App.css'
+import AskSection from './components/AskSection'
+import BriefSection from './components/BriefSection'
+import PasteSection from './components/PasteSection'
+import ReviewSection from './components/ReviewSection'
+import type { Category, EngineState, ProposedChange, Status } from './engine'
+import {
+  SAMPLE_MESSAGE,
+  addManualItem,
+  analyzeRequest,
+  applyProposedChange,
+  deriveBrief,
+  moveQuestion,
+  reanalyzeWithText,
+  updateItem,
+  validateInput,
+} from './engine'
+
+const EMPTY_STATE: EngineState = {
+  rawText: '',
+  items: [],
+  questions: [],
+  questionOrder: [],
+}
 
 export default function App() {
+  const [draftText, setDraftText] = useState('')
+  const [pasteError, setPasteError] = useState<string | null>(null)
+  const [hasReviewed, setHasReviewed] = useState(false)
+  const [exampleLoaded, setExampleLoaded] = useState(false)
+  const [engineState, setEngineState] = useState<EngineState>(EMPTY_STATE)
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null)
+  const [briefDraft, setBriefDraft] = useState<string | null>(null)
+  const [checkedIds, setCheckedIds] = useState<Set<string>>(() => new Set())
+  const pasteInputRef = useRef<HTMLTextAreaElement>(null)
+
+  const derived = deriveBrief(engineState)
+
+  function scrollToSection(id: string) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  function handlePasteFocus() {
+    scrollToSection('paste')
+    window.setTimeout(() => pasteInputRef.current?.focus(), 180)
+  }
+
+  function handleReviewSubmit() {
+    const error = validateInput(draftText)
+    if (error) {
+      setPasteError(error)
+      return
+    }
+    setPasteError(null)
+    const nextState = hasReviewed
+      ? reanalyzeWithText(engineState, draftText)
+      : analyzeRequest(draftText)
+    setEngineState(nextState)
+    setHasReviewed(true)
+    setExampleLoaded(draftText.trim() === SAMPLE_MESSAGE)
+    setSelectedItemId(null)
+    setBriefDraft(null)
+    setCheckedIds(new Set())
+    scrollToSection('review')
+  }
+
+  function handleLoadExample() {
+    setDraftText(SAMPLE_MESSAGE)
+    setPasteError(null)
+    setEngineState(analyzeRequest(SAMPLE_MESSAGE))
+    setHasReviewed(true)
+    setExampleLoaded(true)
+    setSelectedItemId(null)
+    setBriefDraft(null)
+    setCheckedIds(new Set())
+    scrollToSection('review')
+  }
+
+  function handleReset() {
+    setDraftText('')
+    setPasteError(null)
+    setHasReviewed(false)
+    setExampleLoaded(false)
+    setEngineState(EMPTY_STATE)
+    setSelectedItemId(null)
+    setBriefDraft(null)
+    setCheckedIds(new Set())
+    scrollToSection('top')
+  }
+
+  function handleUpdateLabel(itemId: string, label: string) {
+    setEngineState((prev) => updateItem(prev, itemId, { label }))
+    setBriefDraft(null)
+  }
+
+  function handleAddManualItem(input: {
+    start: number
+    end: number
+    category: Category
+    status: Status
+    label: string
+  }) {
+    setEngineState((prev) => addManualItem(prev, input))
+    setBriefDraft(null)
+  }
+
+  function handleMoveQuestion(questionId: string, direction: 'up' | 'down') {
+    setEngineState((prev) => moveQuestion(prev, questionId, direction))
+  }
+
+  function handleApproveChange(proposal: ProposedChange) {
+    setEngineState((prev) => applyProposedChange(prev, proposal))
+    setBriefDraft(null)
+  }
+
+  function handleToggleCheck(itemId: string) {
+    setCheckedIds((prev) => {
+      const next = new Set(prev)
+      if (next.has(itemId)) next.delete(itemId)
+      else next.add(itemId)
+      return next
+    })
+  }
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main">
@@ -27,7 +149,11 @@ export default function App() {
                 <a href="#brief">Brief</a>
               </li>
             </ul>
-            <button type="button" className="btn btn-outline btn-sm">
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              onClick={handleReset}
+            >
               Reset
             </button>
           </nav>
@@ -44,10 +170,21 @@ export default function App() {
                 questions worth asking.
               </p>
               <div className="hero-actions">
-                <a href="#paste" className="btn btn-yellow">
+                <a
+                  href="#paste"
+                  className="btn btn-yellow"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    handlePasteFocus()
+                  }}
+                >
                   Paste a message
                 </a>
-                <button type="button" className="btn btn-outline-light">
+                <button
+                  type="button"
+                  className="btn btn-outline-light"
+                  onClick={handleLoadExample}
+                >
                   Try the academy example
                 </button>
               </div>
@@ -84,46 +221,44 @@ export default function App() {
           </div>
         </section>
 
-        <section id="paste" className="band band-paper step-section">
-          <div className="container">
-            <p className="step-kicker">Step 1</p>
-            <h2 className="step-title">Paste</h2>
-            <p className="step-lead">
-              Drop in the client&rsquo;s email, WhatsApp, or brief snippet.
-            </p>
-          </div>
-        </section>
+        <PasteSection
+          draftText={draftText}
+          error={pasteError}
+          textareaRef={pasteInputRef}
+          onDraftChange={(val) => {
+            setDraftText(val)
+            if (pasteError) setPasteError(null)
+          }}
+          onSubmit={handleReviewSubmit}
+        />
 
-        <section id="review" className="band band-mist step-section">
-          <div className="container">
-            <p className="step-kicker">Step 2</p>
-            <h2 className="step-title">Review</h2>
-            <p className="empty-state">
-              Paste a client message above and select Review request to highlight
-              what is confirmed, unclear, or missing.
-            </p>
-          </div>
-        </section>
+        <ReviewSection
+          hasReviewed={hasReviewed}
+          rawText={engineState.rawText}
+          items={engineState.items}
+          selectedItemId={selectedItemId}
+          onSelectItem={setSelectedItemId}
+          onUpdateLabel={handleUpdateLabel}
+          onAddManualItem={handleAddManualItem}
+        />
 
-        <section id="ask" className="band band-paper step-section">
-          <div className="container">
-            <p className="step-kicker">Step 3</p>
-            <h2 className="step-title">Ask</h2>
-            <p className="empty-state">
-              Open questions appear here once a message has been reviewed.
-            </p>
-          </div>
-        </section>
+        <AskSection
+          hasReviewed={hasReviewed}
+          exampleLoaded={exampleLoaded}
+          state={engineState}
+          questions={derived.questions}
+          onMoveQuestion={handleMoveQuestion}
+          onApproveChange={handleApproveChange}
+        />
 
-        <section id="brief" className="band band-mist step-section">
-          <div className="container">
-            <p className="step-kicker">Step 4</p>
-            <h2 className="step-title">Brief</h2>
-            <p className="empty-state">
-              Your editable brief and delivery checklist appear here after review.
-            </p>
-          </div>
-        </section>
+        <BriefSection
+          hasReviewed={hasReviewed}
+          derived={derived}
+          briefDraft={briefDraft}
+          checkedIds={checkedIds}
+          onBriefDraftChange={setBriefDraft}
+          onToggleCheck={handleToggleCheck}
+        />
 
         <section id="faq" className="band band-paper step-section">
           <div className="container">
