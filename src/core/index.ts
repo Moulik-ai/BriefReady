@@ -20,3 +20,7 @@ export type {
   RequirementEffect,
   SourceSpan
 } from "../types";
+
+export {
+  extractPhrases as extractMandeepPhrases
+} from "../analyzer/phraseExtractor";

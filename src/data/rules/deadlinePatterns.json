@@ -1,0 +1,4 @@
+{
+  "exact": ["\\b\\d{1,2}(st|nd|rd|th)?( of)? (Jan(uary)?|Feb(ruary)?|Mar(ch)?|Apr(il)?|May|June?|July?|Aug(ust)?|Sep(t(ember)?)?|Oct(ober)?|Nov(ember)?|Dec(ember)?)\\b", "\\b(Jan(uary)?|Feb(ruary)?|Mar(ch)?|Apr(il)?|May|June?|July?|Aug(ust)?|Sep(t(ember)?)?|Oct(ober)?|Nov(ember)?|Dec(ember)?) \\d{1,2}(st|nd|rd|th)?\\b"],
+  "vague": ["\\bASAP\\b", "\\bas soon as possible\\b", "\\bsoon\\b", "\\burgently\\b", "\\bnext (week|month)\\b", "\\bend of the month\\b"]
+}
