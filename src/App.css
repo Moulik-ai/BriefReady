@@ -39,7 +39,7 @@
     radial-gradient(ellipse 46% 32% at 22% 28%, var(--aurora-1) 0%, transparent 72%),
     radial-gradient(ellipse 42% 28% at 76% 18%, var(--aurora-2) 0%, transparent 74%),
     radial-gradient(ellipse 52% 26% at 52% 72%, var(--aurora-3) 0%, transparent 76%);
-  animation: auroraFlowA 20s ease-in-out infinite alternate;
+  animation: none;
 }
 
 .aurora-b {
@@ -56,7 +56,7 @@
     );
   opacity: calc(var(--aurora-opacity) * 0.62);
   filter: blur(74px);
-  animation: auroraWaveB 28s linear infinite;
+  animation: none;
 }
 
 /* Gemini-style Live Hovering Spotlight (morphs color every 1s) */
@@ -73,28 +73,12 @@
       transparent 78%
     );
   filter: blur(36px);
-  will-change: background;
+  will-change: auto;
 }
 
 /* Floating top-layer specular reflection mimicking Gemini AI live light sheen */
 .live-reflection {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  mix-blend-mode: var(--spot-blend);
-  background:
-    radial-gradient(
-      360px circle at var(--spot-x, 50%) var(--spot-y, 26%),
-      color-mix(in srgb, var(--spot-c1) calc(var(--spot-reflect-alpha) * 100%), transparent) 0%,
-      color-mix(in srgb, var(--spot-c2) calc(var(--spot-reflect-alpha) * 55%), transparent) 42%,
-      transparent 74%
-    ),
-    radial-gradient(
-      260px circle at calc(100% - var(--spot-x, 50%)) calc(100% - var(--spot-y, 26%)),
-      color-mix(in srgb, var(--spot-c3) calc(var(--spot-reflect-alpha) * 62%), transparent) 0%,
-      transparent 70%
-    );
+  display: none;
 }
 
 .ambient-orb {
@@ -112,8 +96,7 @@
   top: -120px;
   left: -100px;
   background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
-  transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.06), 0);
-  animation: orbDriftA 18s ease-in-out infinite alternate;
+  animation: none;
 }
 
 .orb-2 {
@@ -122,8 +105,7 @@
   top: 22vh;
   right: -110px;
   background: radial-gradient(circle, var(--orb-2) 0%, transparent 72%);
-  transform: translate3d(0, calc(var(--scroll-y, 0px) * 0.08), 0);
-  animation: orbDriftB 22s ease-in-out infinite alternate;
+  animation: none;
 }
 
 .orb-3 {
@@ -132,8 +114,7 @@
   bottom: -140px;
   left: 18%;
   background: radial-gradient(circle, var(--orb-3) 0%, transparent 72%);
-  transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.05), 0);
-  animation: orbDriftC 25s ease-in-out infinite alternate;
+  animation: none;
 }
 
 .orb-4 {
@@ -142,8 +123,7 @@
   top: 58vh;
   right: 22%;
   background: radial-gradient(circle, var(--orb-4) 0%, transparent 70%);
-  transform: translate3d(0, calc(var(--scroll-y, 0px) * 0.04), 0);
-  animation: orbDriftB 19s ease-in-out infinite alternate-reverse;
+  animation: none;
 }
 
 .ambient-grid {
@@ -714,7 +694,6 @@
   -webkit-backdrop-filter: blur(22px) saturate(190%);
   padding: var(--space-4);
   overflow: hidden;
-  transform: translate3d(0, calc(var(--scroll-y, 0px) * -0.045), 0);
   animation: noteFloatIn 720ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
   transition: transform var(--motion), box-shadow var(--motion);
 }
