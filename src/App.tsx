@@ -233,7 +233,6 @@ export default function App() {
     <div
       className="app-shell"
       data-theme-transition={themePulse ? 'true' : undefined}
-      style={shellStyle}
     >
       <div className="ambient-canvas" aria-hidden="true">
         <div className="aurora-layer aurora-a" />
@@ -307,7 +306,6 @@ export default function App() {
           <div className="scroll-progress-track" aria-hidden="true">
             <div
               className="scroll-progress-bar"
-              style={{ transform: `scaleX(${scrollProgress})` }}
             />
           </div>
         </div>
