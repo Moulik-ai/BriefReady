@@ -206,11 +206,8 @@ html {
   background-attachment: fixed;
   cursor: var(--cursor-arrow);
   transition:
-    color 300ms ease,
-    background 350ms ease,
-    --spot-c1 950ms ease-in-out,
-    --spot-c2 950ms ease-in-out,
-    --spot-c3 950ms ease-in-out;
+  color 300ms ease,
+  background 350ms ease;
 }
 
 body {
