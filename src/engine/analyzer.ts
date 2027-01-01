@@ -1,4 +1,5 @@
 import rulesData from './rules.json'
+import { analyzeWithCore } from './coreAdapter'
 import type {
   BookingChoice,
   Category,
@@ -219,6 +220,9 @@ function sortQuestions(questions: Question[], manualOrder: string[] = []): Quest
     const ai = orderMap.get(a.id)
     const bi = orderMap.get(b.id)
     if (ai !== undefined && bi !== undefined) return ai - bi
+    if (a.priorityScore !== undefined && b.priorityScore !== undefined && a.priorityScore !== b.priorityScore) {
+      return b.priorityScore - a.priorityScore
+    }
     if (b.tasksAffected !== a.tasksAffected) return b.tasksAffected - a.tasksAffected
     if (b.deadlineRisk !== a.deadlineRisk) return b.deadlineRisk - a.deadlineRisk
     return a.id.localeCompare(b.id)
@@ -245,7 +249,7 @@ function questionKeyForItem(item: Item, metaById: Map<string, string>): string {
   return item.status === 'missing' ? 'default-missing' : 'default-unclear'
 }
 
-export function analyzeRequest(rawText: string): EngineState {
+export function analyzeWebsiteRequest(rawText: string): EngineState {
   if (!rawText.trim() || rawText.length > MAX_INPUT_LENGTH) {
     return { rawText, items: [], questions: [], questionOrder: [] }
   }
@@ -401,6 +405,24 @@ export function analyzeRequest(rawText: string): EngineState {
   }
 }
 
+/**
+ * Public entry point used by the React UI. Most projects go through the shared
+ * core engine. The older academy-specific workflow is retained only for the
+ * sample scenario because it has bespoke booking reply and slot-upkeep logic.
+ */
+export function analyzeRequest(rawText: string): EngineState {
+  if (!rawText.trim() || rawText.length > MAX_INPUT_LENGTH) {
+    return { rawText, items: [], questions: [], questionOrder: [] }
+  }
+
+  const needsAcademyWorkflow =
+    /\bfootball\s+academy\b|\btraining\s+schedule\b|\bbook\s+(?:a\s+)?trial\b/i.test(rawText)
+
+  return needsAcademyWorkflow
+    ? analyzeWebsiteRequest(rawText)
+    : analyzeWithCore(rawText)
+}
+
 function getClauseContext(text: string, source: { start: number; end: number } | null): string {
   if (!source) return ''
   const clauses = splitClauses(text)
@@ -428,7 +450,20 @@ export function reanalyzeWithText(prev: EngineState, nextText: string): EngineSt
   })
 
   const approvedIds = new Set(items.filter((i) => i.approved).map((i) => i.id))
-  const questions = fresh.questions.filter((q) => !approvedIds.has(q.itemId))
+  const questions = fresh.questions.flatMap((question) => {
+    const remainingIds = (question.relatedItemIds ?? [question.itemId])
+      .filter((id) => !approvedIds.has(id))
+    if (remainingIds.length === 0) return []
+    if (remainingIds.length === (question.relatedItemIds ?? [question.itemId]).length) {
+      return [question]
+    }
+    return [{
+      ...question,
+      itemId: remainingIds[0],
+      relatedItemIds: remainingIds,
+      tasksAffected: remainingIds.length,
+    }]
+  })
 
   return {
     rawText: nextText,
@@ -452,8 +487,19 @@ export function updateItem(
   let questions = state.questions
   if (patch.status !== undefined || patch.excluded !== undefined || patch.approved !== undefined) {
     if (updated.excluded || updated.status === 'confirmed' || updated.approved) {
-      questions = questions.filter((q) => q.itemId !== itemId)
-    } else if (!questions.some((q) => q.itemId === itemId)) {
+      questions = questions.flatMap((question) => {
+        const relatedIds = question.relatedItemIds ?? [question.itemId]
+        if (!relatedIds.includes(itemId)) return [question]
+        const remainingIds = relatedIds.filter((id) => id !== itemId)
+        if (remainingIds.length === 0) return []
+        return [{
+          ...question,
+          itemId: remainingIds[0],
+          relatedItemIds: remainingIds,
+          tasksAffected: remainingIds.length,
+        }]
+      })
+    } else if (!questions.some((q) => (q.relatedItemIds ?? [q.itemId]).includes(itemId))) {
       const key = questionKeyForItem(updated, new Map())
       const weight = getWeight(key)
       const template =
@@ -567,7 +613,11 @@ export function moveQuestion(
 }
 
 export function isBookingQuestion(question: Question): boolean {
-  return question.id === 'q-booking-method' || question.itemId.includes('book')
+  return (
+    question.id === 'q-booking-method' ||
+    question.itemId.toLowerCase().includes('book') ||
+    /\b(book|booking|appointment|reservation|reserve|trial)\b/i.test(question.text)
+  )
 }
 
 export function proposeReplyChange(
@@ -589,6 +639,7 @@ export function proposeReplyChange(
         summary: cfg.summary,
         approveLabel: 'Approve callback form',
         markItemApproved: true,
+        approveItemIds: question.relatedItemIds ?? [question.itemId],
         resolveQuestion: true,
         addItems: cfg.defaultItems.map((d) => ({
           category: d.category,
@@ -613,6 +664,7 @@ export function proposeReplyChange(
         summary: cfg.summary,
         approveLabel: 'Approve live booking',
         markItemApproved: true,
+        approveItemIds: question.relatedItemIds ?? [question.itemId],
         resolveQuestion: true,
         addItems: [
           ...cfg.defaultItems.map((d) => ({
@@ -657,6 +709,7 @@ export function proposeReplyChange(
       summary: `Record booking answer: "${trimmed}".`,
       approveLabel: 'Approve booking answer',
       markItemApproved: true,
+      approveItemIds: question.relatedItemIds ?? [question.itemId],
       resolveQuestion: true,
       addItems: [
         {
@@ -675,21 +728,26 @@ export function proposeReplyChange(
   if (!trimmed) return null
 
   const isConflict = question.id.startsWith('q-conflict-')
+  const relatedItemIds = question.relatedItemIds ?? [question.itemId]
+  const isGroupedCoreQuestion = relatedItemIds.length > 1
   const label = isConflict ? trimmed : item ? `${item.label}: ${trimmed}` : trimmed
   return {
     questionId: question.id,
     itemId: question.itemId,
     summary: isConflict
       ? `Resolve conflict with client reply: "${trimmed}".`
-      : item
-        ? `Confirm "${item.label}" with client reply: "${trimmed}".`
-        : `Add confirmed detail: "${trimmed}".`,
+      : isGroupedCoreQuestion
+        ? `Approve the client's answer for ${relatedItemIds.length} related requirements: "${trimmed}".`
+        : item
+          ? `Confirm "${item.label}" with client reply: "${trimmed}".`
+          : `Add confirmed detail: "${trimmed}".`,
     approveLabel: 'Approve change',
     markItemApproved: Boolean(item),
+    approveItemIds: relatedItemIds,
     resolveQuestion: true,
     addItems: [],
     addQuestions: [],
-    replaceWithItem: item
+    replaceWithItem: item && !isGroupedCoreQuestion
       ? {
           itemId: item.id,
           label,
@@ -704,6 +762,9 @@ export function applyProposedChange(
   state: EngineState,
   proposal: ProposedChange,
 ): EngineState {
+  const approvedIds = new Set(proposal.approveItemIds ?? [])
+  if (proposal.markItemApproved) approvedIds.add(proposal.itemId)
+
   let items = state.items.map((item) => {
     if (proposal.replaceWithItem && item.id === proposal.replaceWithItem.itemId) {
       return {
@@ -713,8 +774,8 @@ export function applyProposedChange(
         approved: true,
       }
     }
-    if (proposal.markItemApproved && item.id === proposal.itemId) {
-      return { ...item, approved: true }
+    if (approvedIds.has(item.id)) {
+      return { ...item, status: 'confirmed' as const, approved: true }
     }
     return item
   })

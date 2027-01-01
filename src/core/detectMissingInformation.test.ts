@@ -150,3 +150,30 @@ it("recognises flexible budgets regardless of word order", () => {
 });
 
 });
+
+describe("Gaming PC website information gaps", () => {
+  it("asks the high-impact questions when a PC website request has no project details", () => {
+    const result = detectMissingInformation("I need a gaming PC website.");
+    const ids = result.map((requirement) => requirement.id);
+
+    expect(ids).toContain("missing-website-purpose");
+    expect(ids).toContain("missing-pc-catalogue-source");
+    expect(ids).toContain("missing-pc-catalogue-management");
+  });
+
+  it("asks about payment and delivery only when online selling is implied", () => {
+    const result = detectMissingInformation("Create an online store to sell gaming PCs.");
+    const ids = result.map((requirement) => requirement.id);
+
+    expect(ids).toContain("missing-pc-payment-methods");
+    expect(ids).toContain("missing-pc-delivery-policy");
+  });
+
+  it("does not ask for payment or delivery details for a showcase-only site", () => {
+    const result = detectMissingInformation("Create a showcase website to display gaming PC builds.");
+    const ids = result.map((requirement) => requirement.id);
+
+    expect(ids).not.toContain("missing-pc-payment-methods");
+    expect(ids).not.toContain("missing-pc-delivery-policy");
+  });
+});

@@ -26,9 +26,14 @@ export interface Item {
 export interface Question {
   id: string
   itemId: string
+  /** All items whose resolution is covered by this question. */
+  relatedItemIds?: string[]
   text: string
   tasksAffected: number
   deadlineRisk: number
+  /** Core-engine priority metadata; absent for legacy, domain-specific questions. */
+  priorityScore?: number
+  priorityReason?: string
 }
 
 export interface Clause {
@@ -58,6 +63,8 @@ export interface ProposedChange {
   summary: string
   approveLabel: string
   markItemApproved: boolean
+  /** Approve every requirement covered by a grouped core-engine question. */
+  approveItemIds?: string[]
   addItems: Omit<Item, 'id'>[]
   addQuestions: Question[]
   resolveQuestion: boolean

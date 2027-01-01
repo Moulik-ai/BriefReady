@@ -2,8 +2,14 @@ import type { Question, Requirement } from "../types";
 
 type QuestionIntent =
   | "deadline"
+  | "date_conflict"
+  | "scope"
   | "security"
   | "payment"
+  | "pc_configuration"
+  | "inventory"
+  | "product_catalogue"
+  | "shipping"
   | "booking"
   | "budget"
   | "schedule"
@@ -22,11 +28,29 @@ const INTENT_PATTERNS: Record<
   deadline:
     /\b(deadline|delivery date|launch date|go live|timeline)\b/i,
 
+  date_conflict:
+    /$^/,
+
+  scope:
+    /\b(website purpose|project purpose|primary goal|main visitor action|business model)\b/i,
+
   security:
     /\b(authentication|login|sign in|access control|permissions|security|user roles)\b/i,
 
   payment:
     /\b(payment|payments|checkout|transaction|billing|subscription)\b/i,
+
+  pc_configuration:
+    /\b(pc configuration|pc configurator|component compatibility|compatible components|custom pc build)\b/i,
+
+  inventory:
+    /\b(inventory|stock|product catalogue management|catalogue updates|product availability)\b/i,
+
+  product_catalogue:
+    /\b(product catalogue information|pc catalogue information|product specifications|product details|catalogue source|product images)\b/i,
+
+  shipping:
+    /\b(delivery and collection|shipping|delivery options|courier|pickup)\b/i,
 
   booking:
     /\b(book|booking|appointment|reservation|reserve|trial)\b/i,
@@ -49,11 +73,17 @@ const INTENT_PRIORITY: Record<
   number
 > = {
   deadline: 100,
-  security: 90,
-  payment: 88,
-  booking: 85,
-  budget: 82,
-  schedule: 75,
+  date_conflict: 100,
+  scope: 98,
+  security: 92,
+  payment: 91,
+  pc_configuration: 89,
+  booking: 87,
+  product_catalogue: 84,
+  inventory: 82,
+  shipping: 78,
+  budget: 76,
+  schedule: 72,
   design: 45,
   general: 0
 };
@@ -69,13 +99,25 @@ function identifyIntent(
 
   const priorityOrder: QuestionIntent[] = [
     "deadline",
+    "scope",
     "security",
+    "shipping",
     "payment",
+    "pc_configuration",
     "booking",
+    "inventory",
+    "product_catalogue",
     "budget",
     "schedule",
     "design"
   ];
+
+  if (
+    requirement.conflictWithRequirementIds?.length &&
+    /conflicting project dates/i.test(requirement.reason)
+  ) {
+    return "date_conflict";
+  }
 
   for (const intent of priorityOrder) {
 
@@ -97,11 +139,29 @@ function createQuestionText(
     case "deadline":
       return "What is the exact expected delivery or launch date?";
 
+    case "date_conflict":
+      return `You mentioned conflicting project dates: ${requirements.map((requirement) => requirement.title).join("; ")}. Which date should we use?`;
+
+    case "scope":
+      return "What is the main outcome you want from this website: product browsing, comparison, custom configuration, quote requests, or direct purchases?";
+
     case "security":
       return "Who needs access to the system, and what permissions or authentication methods should each user have?";
 
     case "payment":
-      return "Which payment or billing capabilities are required now, and which should be considered for a later phase?";
+      return "Which payment methods and checkout behaviour should customers be able to use?";
+
+    case "pc_configuration":
+      return "Which components can customers configure, and what compatibility rules should prevent invalid PC builds?";
+
+    case "inventory":
+      return "Who will manage product listings, prices, and stock availability after launch?";
+
+    case "product_catalogue":
+      return "Who will provide the product names, specifications, prices, and images for the catalogue?";
+
+    case "shipping":
+      return "Which locations will you deliver to, and how should shipping charges or collection options be handled?";
 
     case "booking":
       return "How should the booking process work: instant reservations, selecting available time slots, or submitting a request for confirmation?";
@@ -161,11 +221,29 @@ function calculatePriority(
     deadline:
       "Delivery timing affects project planning and scheduling.",
 
+    date_conflict:
+      "The project cannot be scheduled reliably until the conflicting dates are resolved.",
+
+    scope:
+      "The primary visitor action determines the site's user journey and essential features.",
+
     security:
       "Access control affects how the system and its users are designed.",
 
     payment:
-      "Payment decisions can affect architecture, integrations and transaction handling.",
+      "Payment choices affect checkout design, payment integrations, and order handling.",
+
+    pc_configuration:
+      "Compatibility rules determine whether customers can create valid PC builds.",
+
+    inventory:
+      "Product and stock ownership affects catalogue accuracy after launch.",
+
+    product_catalogue:
+      "Accurate product specifications and prices are essential to a useful PC catalogue.",
+
+    shipping:
+      "Delivery rules affect checkout, customer expectations, and fulfilment.",
 
     booking:
       "Booking decisions can affect user journeys and scheduling behaviour.",

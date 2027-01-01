@@ -161,5 +161,103 @@ export function detectMissingInformation(
     }
   }
 
+  // 4. Gaming-PC website discovery. These checks are deliberately conditional:
+  // a PC catalogue has different unanswered decisions from a brochure website.
+  const gamingPcPattern =
+    /\b(?:gaming\s*(?:pcs?|computers?|rigs?)|pc\s+builder|custom\s+gaming\s+pc)\b/i;
+  const gamingPcMatch = findSourceSpan(request, gamingPcPattern);
+  const isGamingPcProject =
+    gamingPcMatch.length > 0 &&
+    /\b(website|web\s*site|web\s*app|online\s*store|storefront|platform|site)\b/i.test(request);
+
+  if (isGamingPcProject) {
+    const hasDefinedPurpose =
+      /\b(sell|selling|buy|purchase|showcase|display|compare|catalog(?:ue)?|browse|configure|customi[sz]e|custom build|request a quote|quote|enquir(?:y|ies)|contact sales|product listings?)\b/i.test(request);
+
+    if (!hasDefinedPurpose) {
+      missingRequirements.push(
+        createMissingRequirement(
+          "missing-website-purpose",
+          "Website purpose",
+          "Should visitors browse prebuilt PCs, compare systems, configure a custom PC, request a quote, or purchase directly?",
+          "The request identifies the product category but not the main visitor action.",
+          gamingPcMatch
+        )
+      );
+    }
+
+    const productInfoOwnerPattern =
+      /\b(?:i|we|the client|our team|the team|staff|admin|manager)\b.{0,45}\b(?:provide|send|supply|share|upload|maintain|manage|update)\b.{0,55}\b(?:product names?|product details?|pc details?|computer details?|component details?|catalog(?:ue)?|specification|specs|prices?)\b/i;
+    if (!productInfoOwnerPattern.test(request)) {
+      missingRequirements.push(
+        createMissingRequirement(
+          "missing-pc-catalogue-source",
+          "PC catalogue information",
+          "Who will provide the PC or component names, specifications, prices, and product images?",
+          "A gaming-PC catalogue needs accurate product information, but its source is not specified.",
+          gamingPcMatch
+        )
+      );
+    }
+
+    const catalogueManagementPattern =
+      /\b(?:i|we|the client|our team|the team|staff|admin|manager|store owner)\b.{0,50}\b(?:manage|maintain|update|edit|control|handle)\b.{0,60}\b(?:catalog(?:ue)?|products?|listings?|prices?|stock|inventory|availability)\b|\b(?:stock|inventory|product listings?|catalog(?:ue)?)\b.{0,45}\b(?:managed|maintained|updated|controlled)\s+by\b/i;
+    if (!catalogueManagementPattern.test(request)) {
+      missingRequirements.push(
+        createMissingRequirement(
+          "missing-pc-catalogue-management",
+          "Product catalogue management",
+          "Who will add and update PC listings, prices, and stock availability after launch?",
+          "The ongoing owner of product and stock updates is not specified.",
+          gamingPcMatch
+        )
+      );
+    }
+
+    const isConfigurator =
+      /\b(pc\s*builder|configur(?:e|ator|ation)|customi[sz]e|custom build|choose components|component compatibility)\b/i.test(request);
+    if (isConfigurator && !/\b(compatib(?:le|ility)|supported components?|component rules|configuration rules)\b/i.test(request)) {
+      missingRequirements.push(
+        createMissingRequirement(
+          "missing-pc-configuration-rules",
+          "PC configuration rules",
+          "Which components can customers choose, and what compatibility rules should prevent invalid builds?",
+          "A custom PC configurator needs rules for compatible components and valid builds.",
+          gamingPcMatch
+        )
+      );
+    }
+
+    const onlinePurchaseIntent =
+      /\b(sell|selling|buy|purchase|cart|checkout|e-?commerce|online store|shop|order online)\b/i.test(request);
+    const paymentMentioned =
+      /\b(payment|payments|checkout|cash on delivery|upi|credit card|debit card|bank transfer|payment gateway)\b/i.test(request);
+    if (onlinePurchaseIntent && !paymentMentioned) {
+      missingRequirements.push(
+        createMissingRequirement(
+          "missing-pc-payment-methods",
+          "Payment methods",
+          "Which payment methods should customers be able to use at checkout?",
+          "The request implies online purchases but does not specify accepted payment methods.",
+          gamingPcMatch
+        )
+      );
+    }
+
+    const deliveryMentioned =
+      /\b(deliver(?:y|ies)?|ship(?:ping)?|courier|pickup|pick-up|collect(?:ion)?)\b/i.test(request);
+    if (onlinePurchaseIntent && !deliveryMentioned) {
+      missingRequirements.push(
+        createMissingRequirement(
+          "missing-pc-delivery-policy",
+          "Delivery and collection",
+          "Where should PCs be delivered, and should delivery charges be calculated at checkout or confirmed separately?",
+          "Online orders need a delivery or collection arrangement before the checkout flow can be finalised.",
+          gamingPcMatch
+        )
+      );
+    }
+  }
+
   return missingRequirements;
 }
