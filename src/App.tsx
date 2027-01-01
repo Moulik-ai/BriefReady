@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties, PointerEvent } from 'react'
+import type { PointerEvent } from 'react'
 import './App.css'
 import AskSection from './components/AskSection'
 import BriefSection from './components/BriefSection'
@@ -17,7 +17,6 @@ import {
   updateItem,
   validateInput,
 } from './engine'
-import { useLiveSpotlight } from './utils/useLiveSpotlight'
 import { useScrollMotion } from './utils/useScrollMotion'
 
 type ThemeMode = 'beige' | 'night'
@@ -65,8 +64,7 @@ export default function App() {
   const analyzeTimerRef = useRef<number | null>(null)
   const themeTimerRef = useRef<number | null>(null)
 
-  useLiveSpotlight(theme)
-  const { scrollProgress, scrollY, activeSection } = useScrollMotion()
+  const { activeSection } = useScrollMotion()
   const derived = deriveBrief(engineState)
 
   useEffect(() => {
@@ -230,7 +228,6 @@ export default function App() {
     })
   }
 
-  const shellStyle = { '--scroll-y': `${scrollY}px` } as CSSProperties
 
   return (
     <div
