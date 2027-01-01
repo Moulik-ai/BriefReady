@@ -134,205 +134,207 @@ export default function ReviewSection({
     : []
 
   return (
-    <section id="review" className="glass-surface pane" data-reveal>
-      <div className="pane-head">
-        <h2 className="step-title">Review</h2>
-        <span className="step-kicker">Step 2</span>
-      </div>
+    <section id="review" className="band step-section" data-reveal>
+      <div className="container">
+        <div className="glass-surface step-glass-card">
+          <p className="step-kicker">Step 2</p>
+          <h2 className="step-title">Review</h2>
 
-      {isLoading ? (
-        <SkeletonPanels variant="review" />
-      ) : !hasReviewed ? (
-        <p className="empty-state">
-          Paste a client message on the left and select Review request to
-          highlight what is confirmed, unclear, or missing.
-        </p>
-      ) : (
-        <div className="panel-merge">
-          <p className="step-lead">
-            Select a highlighted phrase or a table row to link them. Edit any
-            detail label directly.
-          </p>
-          <div className="review-grid">
-            <div className="quote-surface">
-              <p className="quote-heading">Original message</p>
-              <div
-                ref={quoteRef}
-                className="client-quote"
-                onMouseUp={captureSelection}
-                onKeyUp={captureSelection}
-              >
-                {segments.map((seg) => {
-                  if (seg.kind === 'text') {
-                    return (
-                      <span key={`t-${seg.start}-${seg.end}`} data-start={seg.start}>
-                        {seg.text}
-                      </span>
-                    )
-                  }
-                  const statusKey = getStatusKey(seg.item)
-                  const statusLabel = getStatusLabel(seg.item)
-                  const active = seg.item.id === selectedItemId
-                  return (
-                    <button
-                      key={seg.item.id}
-                      type="button"
-                      className={`hl hl-${statusKey}${active ? ' hl-active' : ''}`}
-                      aria-pressed={active}
-                      onClick={() =>
-                        onSelectItem(active ? null : seg.item.id)
+          {isLoading ? (
+            <SkeletonPanels variant="review" />
+          ) : !hasReviewed ? (
+            <p className="empty-state">
+              Paste a client message above and select Review request to highlight
+              what is confirmed, unclear, or missing.
+            </p>
+          ) : (
+            <div className="panel-merge">
+              <p className="step-lead">
+                Select a highlighted phrase or a table row to link them. Edit any
+                detail label directly.
+              </p>
+              <div className="review-grid">
+                <div className="glass-surface quote-surface">
+                  <p className="quote-heading">Original message</p>
+                  <div
+                    ref={quoteRef}
+                    className="client-quote"
+                    onMouseUp={captureSelection}
+                    onKeyUp={captureSelection}
+                  >
+                    {segments.map((seg) => {
+                      if (seg.kind === 'text') {
+                        return (
+                          <span key={`t-${seg.start}-${seg.end}`} data-start={seg.start}>
+                            {seg.text}
+                          </span>
+                        )
                       }
-                    >
-                      <span data-start={seg.start}>{seg.text}</span>
-                      <span className={`inline-tag tag-${statusKey}`}>
-                        {statusLabel}
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-
-              <div className="manual-add">
-                <p className="manual-add-title">Add missed text</p>
-                <p className="manual-add-hint">
-                  Highlight text above (or type an exact phrase), choose
-                  category and status, then add it.
-                </p>
-                <div className="manual-add-row">
-                  <label className="sr-only" htmlFor="manual-phrase">
-                    Missed phrase
-                  </label>
-                  <input
-                    id="manual-phrase"
-                    type="text"
-                    className="field-input"
-                    value={manualText}
-                    placeholder="Selected phrase"
-                    onChange={(e) => {
-                      setManualText(e.target.value)
-                      setManualRange(null)
-                    }}
-                  />
-                  <label className="sr-only" htmlFor="manual-category">
-                    Category
-                  </label>
-                  <select
-                    id="manual-category"
-                    className="field-select"
-                    value={manualCategory}
-                    onChange={(e) =>
-                      setManualCategory(e.target.value as Category)
-                    }
-                  >
-                    {CATEGORIES.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                  <label className="sr-only" htmlFor="manual-status">
-                    Status
-                  </label>
-                  <select
-                    id="manual-status"
-                    className="field-select"
-                    value={manualStatus}
-                    onChange={(e) =>
-                      setManualStatus(e.target.value as Status)
-                    }
-                  >
-                    {STATUSES.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-sm"
-                    onClick={handleAddManual}
-                  >
-                    Add
-                  </button>
-                </div>
-                {manualError && (
-                  <p className="error-msg" role="alert">
-                    {manualError}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div className="table-wrap">
-              <table className="review-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Status</th>
-                    <th scope="col">Detail</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {items.length === 0 ? (
-                    <tr>
-                      <td colSpan={2}>
-                        No phrases matched automatically. Select text on the
-                        left to add items manually.
-                      </td>
-                    </tr>
-                  ) : (
-                    items.map((item) => {
-                      const statusKey = getStatusKey(item)
-                      const statusLabel = getStatusLabel(item)
-                      const active = item.id === selectedItemId
+                      const statusKey = getStatusKey(seg.item)
+                      const statusLabel = getStatusLabel(seg.item)
+                      const active = seg.item.id === selectedItemId
                       return (
-                        <tr
-                          key={item.id}
-                          data-selected={active ? 'true' : undefined}
-                          className={
-                            active
-                              ? 'review-row review-row-active'
-                              : 'review-row'
+                        <button
+                          key={seg.item.id}
+                          type="button"
+                          className={`hl hl-${statusKey}${active ? ' hl-active' : ''}`}
+                          aria-pressed={active}
+                          onClick={() =>
+                            onSelectItem(active ? null : seg.item.id)
                           }
-                          onClick={() => onSelectItem(item.id)}
                         >
-                          <td>
-                            <span
-                              className={`status-badge status-${statusKey}`}
-                            >
-                              {statusLabel}
-                            </span>
-                          </td>
-                          <td>
-                            <label
-                              className="sr-only"
-                              htmlFor={`detail-${item.id}`}
-                            >
-                              Detail for {item.label}
-                            </label>
-                            <input
-                              id={`detail-${item.id}`}
-                              type="text"
-                              className="detail-input"
-                              value={item.label}
-                              onFocus={() => onSelectItem(item.id)}
-                              onChange={(e) =>
-                                onUpdateLabel(item.id, e.target.value)
-                              }
-                            />
-                            <span className="row-category">
-                              {item.category}
-                            </span>
+                          <span data-start={seg.start}>{seg.text}</span>
+                          <span className={`inline-tag tag-${statusKey}`}>
+                            {statusLabel}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  <div className="manual-add">
+                    <p className="manual-add-title">Add missed text</p>
+                    <p className="manual-add-hint">
+                      Highlight text above (or type an exact phrase), pick a
+                      category and status, then add it.
+                    </p>
+                    <div className="manual-add-row">
+                      <label className="sr-only" htmlFor="manual-phrase">
+                        Missed phrase
+                      </label>
+                      <input
+                        id="manual-phrase"
+                        type="text"
+                        className="field-input"
+                        value={manualText}
+                        placeholder="Selected phrase"
+                        onChange={(e) => {
+                          setManualText(e.target.value)
+                          setManualRange(null)
+                        }}
+                      />
+                      <label className="sr-only" htmlFor="manual-category">
+                        Category
+                      </label>
+                      <select
+                        id="manual-category"
+                        className="field-select"
+                        value={manualCategory}
+                        onChange={(e) =>
+                          setManualCategory(e.target.value as Category)
+                        }
+                      >
+                        {CATEGORIES.map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                      </select>
+                      <label className="sr-only" htmlFor="manual-status">
+                        Status
+                      </label>
+                      <select
+                        id="manual-status"
+                        className="field-select"
+                        value={manualStatus}
+                        onChange={(e) =>
+                          setManualStatus(e.target.value as Status)
+                        }
+                      >
+                        {STATUSES.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={handleAddManual}
+                      >
+                        Add
+                      </button>
+                    </div>
+                    {manualError && (
+                      <p className="error-msg" role="alert">
+                        {manualError}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="glass-surface table-wrap">
+                  <table className="review-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Status</th>
+                        <th scope="col">Detail</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {items.length === 0 ? (
+                        <tr>
+                          <td colSpan={2}>
+                            No phrases matched automatically. Select text on the
+                            left to add items manually.
                           </td>
                         </tr>
-                      )
-                    })
-                  )}
-                </tbody>
-              </table>
+                      ) : (
+                        items.map((item) => {
+                          const statusKey = getStatusKey(item)
+                          const statusLabel = getStatusLabel(item)
+                          const active = item.id === selectedItemId
+                          return (
+                            <tr
+                              key={item.id}
+                              data-selected={active ? 'true' : undefined}
+                              className={
+                                active
+                                  ? 'review-row review-row-active'
+                                  : 'review-row'
+                              }
+                              onClick={() => onSelectItem(item.id)}
+                            >
+                              <td>
+                                <span
+                                  className={`status-badge status-${statusKey}`}
+                                >
+                                  {statusLabel}
+                                </span>
+                              </td>
+                              <td>
+                                <label
+                                  className="sr-only"
+                                  htmlFor={`detail-${item.id}`}
+                                >
+                                  Detail for {item.label}
+                                </label>
+                                <input
+                                  id={`detail-${item.id}`}
+                                  type="text"
+                                  className="detail-input"
+                                  value={item.label}
+                                  onFocus={() => onSelectItem(item.id)}
+                                  onChange={(e) =>
+                                    onUpdateLabel(item.id, e.target.value)
+                                  }
+                                />
+                                <span className="row-category">
+                                  {item.category}
+                                </span>
+                              </td>
+                            </tr>
+                          )
+                        })
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-          </div>
+          )}
         </div>
-      )}
+      </div>
     </section>
   )
 }

@@ -11,7 +11,7 @@ Built for freelancers and small delivery teams. Everything runs locally in the b
 - **Language:** TypeScript 7 (`verbatimModuleSyntax`, `erasableSyntaxOnly`, `noUnusedLocals`, `noUnusedParameters`)
 - **Linting:** Oxlint
 - **Tests:** Vitest
-- **Styling:** Plain CSS with custom properties, Liquid Glass frosted surfaces (`backdrop-filter`), Light / Dark / Knight industrial-architectural themes (in React state only), scroll & view animations (respecting `prefers-reduced-motion`), and `Oxanium` + `Chakra Petch` fonts (matching the square, hi-tech geometric style of Practive)
+- **Styling:** Plain CSS with custom properties, frosted surfaces (`backdrop-filter`), Beige and Night monochrome themes (in React state only), scroll and view animations (respecting `prefers-reduced-motion`), and font stacks targeting Abraham Lincoln for display type and Chopin Script for small accents, with system fallbacks
 
 ## Architecture
 
@@ -37,7 +37,7 @@ All analysis and state derivation live in `src/engine/`:
 
 ### UI (`src/components/`, `src/utils/`, `src/App.tsx`)
 
-Single-page layout with anchor navigation (`Paste`, `Review`, `Ask`, `Brief`), sticky header, Reset button, full-width alternating `--paper` and `--mist` bands, solid `--blue` hero with yellow sample note, native `<details>` FAQ, and `BriefReady by BuildOps` footer.
+Single-page layout with anchor navigation (`Paste`, `Review`, `Ask`, `Brief`), sticky header, two-mode theme switch, Reset button, neutral frosted panels, native `<details>` FAQ, and `BriefReady by BuildOps` footer.
 
 - `PasteSection.tsx` — client message textarea, live character count, rejection message above 4,000 characters, `"Stays in this tab"` note.
 - `ReviewSection.tsx` — plain-text message renderer with interactive highlight buttons (yellow mark for confirmed, dashed underline for unclear, strikethrough for excluded, always paired with status text) linked to an editable Status/Detail table and manual text-selection add form.

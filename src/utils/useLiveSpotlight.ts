@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-type ThemeMode = 'light' | 'dark' | 'knight'
+type ThemeMode = 'beige' | 'night'
 
 interface SpotlightStop {
   c1: string
@@ -9,26 +9,15 @@ interface SpotlightStop {
 }
 
 const PALETTES: Record<ThemeMode, SpotlightStop[]> = {
-  light: [
-    { c1: '#3B82F6', c2: '#FF6B2B', c3: '#8B5CF6' },
-    { c1: '#8B5CF6', c2: '#EC4899', c3: '#06B6D4' },
-    { c1: '#06B6D4', c2: '#3B82F6', c3: '#F59E0B' },
-    { c1: '#FF6B2B', c2: '#F59E0B', c3: '#6366F1' },
-    { c1: '#6366F1', c2: '#14B8A6', c3: '#EC4899' },
+  beige: [
+    { c1: '#191610', c2: '#756A57', c3: '#E8DDC7' },
+    { c1: '#393328', c2: '#A99A7D', c3: '#F1E8D5' },
+    { c1: '#5A5142', c2: '#191610', c3: '#D9CCB3' },
   ],
-  dark: [
-    { c1: '#4285F4', c2: '#9B72CB', c3: '#FF6B2B' },
-    { c1: '#9B72CB', c2: '#D96570', c3: '#38BDF8' },
-    { c1: '#06B6D4', c2: '#4285F4', c3: '#A855F7' },
-    { c1: '#FF6B2B', c2: '#D96570', c3: '#4285F4' },
-    { c1: '#38BDF8', c2: '#818CF8', c3: '#F59E0B' },
-  ],
-  knight: [
-    { c1: '#22D3EE', c2: '#6366F1', c3: '#0EA5E9' },
-    { c1: '#6366F1', c2: '#A855F7', c3: '#22D3EE' },
-    { c1: '#14B8A6', c2: '#22D3EE', c3: '#818CF8' },
-    { c1: '#818CF8', c2: '#38BDF8', c3: '#F59E0B' },
-    { c1: '#0EA5E9', c2: '#2DD4BF', c3: '#6366F1' },
+  night: [
+    { c1: '#EEE5D2', c2: '#817763', c3: '#171717' },
+    { c1: '#D8CCB6', c2: '#EEE5D2', c3: '#292929' },
+    { c1: '#9F947D', c2: '#EEE5D2', c3: '#101010' },
   ],
 }
 

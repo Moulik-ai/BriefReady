@@ -20,12 +20,24 @@ import {
 import { useLiveSpotlight } from './utils/useLiveSpotlight'
 import { useScrollMotion } from './utils/useScrollMotion'
 
-type ThemeMode = 'light' | 'dark' | 'knight'
+type ThemeMode = 'beige' | 'night'
 
 const THEME_OPTIONS: { id: ThemeMode; label: string }[] = [
-  { id: 'light', label: 'Light' },
-  { id: 'dark', label: 'Dark' },
-  { id: 'knight', label: 'Knight' },
+  { id: 'beige', label: 'Beige' },
+  { id: 'night', label: 'Night' },
+]
+
+const NAV_ITEMS = [
+  { id: 'paste', label: 'Paste' },
+  { id: 'review', label: 'Review' },
+  { id: 'ask', label: 'Ask' },
+  { id: 'brief', label: 'Brief' },
+]
+
+const RAIL_ITEMS = [
+  { id: 'top', label: 'Top' },
+  ...NAV_ITEMS,
+  { id: 'faq', label: 'FAQ' },
 ]
 
 const EMPTY_STATE: EngineState = {
@@ -36,7 +48,7 @@ const EMPTY_STATE: EngineState = {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState<ThemeMode>('light')
+  const [theme, setTheme] = useState<ThemeMode>('beige')
   const [themePulse, setThemePulse] = useState(false)
   const [draftText, setDraftText] = useState('')
   const [pasteError, setPasteError] = useState<string | null>(null)
@@ -56,13 +68,6 @@ export default function App() {
   useLiveSpotlight(theme)
   const { scrollProgress, scrollY, activeSection } = useScrollMotion()
   const derived = deriveBrief(engineState)
-
-  const unclearCount = engineState.items.filter(
-    (i) => !i.excluded && i.status === 'unclear' && !i.approved,
-  ).length
-  const missingCount = engineState.items.filter(
-    (i) => !i.excluded && i.status === 'missing' && !i.approved,
-  ).length
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -137,12 +142,12 @@ export default function App() {
       setHasReviewed(true)
       setIsAnalyzing(false)
       setLiveAnnouncement(note)
-    }, 440)
+    }, 460)
   }
 
   function handlePasteFocus() {
     scrollToSection('paste')
-    window.setTimeout(() => pasteInputRef.current?.focus(), 180)
+    window.setTimeout(() => pasteInputRef.current?.focus(), 200)
   }
 
   function handleReviewSubmit() {
@@ -225,13 +230,6 @@ export default function App() {
     })
   }
 
-  const navItems = [
-    { id: 'paste', label: 'Paste', count: draftText.length > 0 ? 1 : 0 },
-    { id: 'review', label: 'Review', count: engineState.items.length },
-    { id: 'ask', label: 'Ask', count: derived.questions.length },
-    { id: 'brief', label: 'Brief', count: derived.checklist.length },
-  ]
-
   const shellStyle = { '--scroll-y': `${scrollY}px` } as CSSProperties
 
   return (
@@ -247,6 +245,7 @@ export default function App() {
         <div className="ambient-orb orb-1" />
         <div className="ambient-orb orb-2" />
         <div className="ambient-orb orb-3" />
+        <div className="ambient-orb orb-4" />
         <div className="ambient-grid" />
       </div>
       <div className="live-reflection" aria-hidden="true" />
@@ -259,243 +258,238 @@ export default function App() {
       </div>
 
       <header className="site-header">
-        <div className="header-inner">
-          <a href="#top" className="wordmark">
-            <span className="wordmark-mark">Brief</span>Ready
-          </a>
+        <div className="header-dock">
+          <div className="header-inner">
+            <a href="#top" className="wordmark">
+              <span className="wordmark-mark">Brief</span>Ready
+            </a>
 
-          <nav aria-label="Page sections" className="header-nav">
-            <ul className="nav-links">
-              {navItems.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className={activeSection === item.id ? 'nav-active' : undefined}
+            <nav aria-label="Page sections" className="header-nav">
+              <ul className="nav-links">
+                {NAV_ITEMS.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className={activeSection === item.id ? 'nav-active' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div
+                className="theme-switch"
+                role="group"
+                aria-label="Color theme"
+              >
+                {THEME_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={theme === opt.id}
+                    className={
+                      theme === opt.id ? 'theme-btn theme-btn-active' : 'theme-btn'
+                    }
+                    onClick={() => handleThemeChange(opt.id)}
                   >
-                    {item.label}
-                    {hasReviewed && item.count > 0 && (
-                      <span className="nav-count">{item.count}</span>
-                    )}
-                  </a>
-                </li>
-              ))}
-            </ul>
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
 
-            <div className="theme-switch" role="group" aria-label="Color theme">
-              {THEME_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  aria-pressed={theme === opt.id}
-                  className={
-                    theme === opt.id ? 'theme-btn theme-btn-active' : 'theme-btn'
-                  }
-                  onClick={() => handleThemeChange(opt.id)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              onClick={handleReset}
-            >
-              Reset
-            </button>
-          </nav>
-        </div>
-        <div className="scroll-progress-track" aria-hidden="true">
-          <div
-            className="scroll-progress-bar"
-            style={{ transform: `scaleX(${scrollProgress})` }}
-          />
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={handleReset}
+              >
+                Reset
+              </button>
+            </nav>
+          </div>
+          <div className="scroll-progress-track" aria-hidden="true">
+            <div
+              className="scroll-progress-bar"
+              style={{ transform: `scaleX(${scrollProgress})` }}
+            />
+          </div>
         </div>
       </header>
 
-      <main id="main" className="workspace-main">
-        <section id="top" className="hero-strip">
-          <div
-            className="hero-glass"
-            onPointerMove={handleGlassPointerMove}
-          >
-            <div>
-              <div className="hero-top-row">
-                <span className="hero-badge">
-                  <span className="hero-dot" aria-hidden="true" />
-                  Client-side only · Zero storage
-                </span>
-              </div>
-              <h1 className="hero-title">What did the client actually ask for?</h1>
-              <p className="hero-sub">
-                Turn a client message into an editable brief, a checklist and the
-                questions worth asking.
-              </p>
-            </div>
+      <nav className="scroll-rail" aria-label="Scroll progress">
+        {RAIL_ITEMS.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            title={item.label}
+            aria-label={item.label}
+            className={
+              activeSection === item.id
+                ? 'scroll-dot scroll-dot-active'
+                : 'scroll-dot'
+            }
+          />
+        ))}
+      </nav>
 
-            <div className="hero-actions">
-              <a
-                href="#paste"
-                className="btn btn-yellow"
-                onClick={(e) => {
-                  e.preventDefault()
-                  handlePasteFocus()
-                }}
-              >
-                Paste a message
-              </a>
-              <button
-                type="button"
-                className="btn btn-outline-light"
-                onClick={handleLoadExample}
-              >
-                Try the academy example
-              </button>
-            </div>
+      <main id="main">
+        <section id="top" className="band hero-band">
+          <div className="container">
+            <div
+              className="hero-glass"
+              onPointerMove={handleGlassPointerMove}
+            >
+              <div className="hero-grid">
+                <div>
+                  <span className="hero-badge">
+                    <span className="hero-dot" aria-hidden="true" />
+                    Client-side only · Zero storage
+                  </span>
+                  <h1 className="hero-title">What did the client actually ask for?</h1>
+                  <p className="hero-sub">
+                    Turn a client message into an editable brief, a checklist and the
+                    questions worth asking.
+                  </p>
+                  <div className="hero-actions">
+                    <a
+                      href="#paste"
+                      className="btn btn-yellow"
+                      onClick={(e) => {
+                        e.preventDefault()
+                        handlePasteFocus()
+                      }}
+                    >
+                      Paste a message
+                    </a>
+                    <button
+                      type="button"
+                      className="btn btn-outline-light"
+                      onClick={handleLoadExample}
+                    >
+                      Try the academy example
+                    </button>
+                  </div>
+                </div>
 
-            <div className="metrics-strip" aria-label="Live request summary">
-              <div className="metric-cell">
-                <p className="metric-value">{derived.confirmed.length}</p>
-                <p className="metric-label">Confirmed</p>
-              </div>
-              <div className="metric-cell">
-                <p className="metric-value">{unclearCount}</p>
-                <p className="metric-label">Unclear</p>
-              </div>
-              <div className="metric-cell">
-                <p className="metric-value">{missingCount}</p>
-                <p className="metric-label">Missing</p>
-              </div>
-              <div className="metric-cell">
-                <p className="metric-value">{derived.questions.length}</p>
-                <p className="metric-label">Questions</p>
+                <aside className="hero-note" aria-label="Sample client message">
+                  <p className="hero-note-kicker">Sample request</p>
+                  <p className="hero-note-quote">
+                    &ldquo;We need a{' '}
+                    <span className="note-hl note-hl-confirmed">
+                      one-page site for our football academy
+                    </span>
+                    <span className="inline-tag tag-confirmed">Confirmed</span>.{' '}
+                    <span className="note-hl note-hl-confirmed">
+                      Show the training schedule
+                    </span>
+                    <span className="inline-tag tag-confirmed">Confirmed</span> and let
+                    parents{' '}
+                    <span className="note-hl note-hl-unclear">book a trial</span>
+                    <span className="inline-tag tag-unclear">Unclear</span>.{' '}
+                    <span className="note-hl note-hl-confirmed">
+                      I&rsquo;ll send the photos
+                    </span>
+                    <span className="inline-tag tag-confirmed">Confirmed</span>. Can we
+                    go live{' '}
+                    <span className="note-hl note-hl-unclear">ASAP</span>
+                    <span className="inline-tag tag-unclear">Unclear</span>?&rdquo;
+                  </p>
+                  <div className="hero-note-legend">
+                    <span className="tag-confirmed">Confirmed: ready to quote</span>
+                    <span className="tag-unclear">Unclear: ask first</span>
+                  </div>
+                </aside>
               </div>
             </div>
           </div>
-
-          <aside className="hero-note" aria-label="Sample client message">
-            <p className="hero-note-kicker">Sample request</p>
-            <p className="hero-note-quote">
-              &ldquo;We need a{' '}
-              <span className="note-hl note-hl-confirmed">
-                one-page site for our football academy
-              </span>
-              <span className="inline-tag tag-confirmed">Confirmed</span>.{' '}
-              <span className="note-hl note-hl-confirmed">
-                Show the training schedule
-              </span>
-              <span className="inline-tag tag-confirmed">Confirmed</span> and let
-              parents{' '}
-              <span className="note-hl note-hl-unclear">book a trial</span>
-              <span className="inline-tag tag-unclear">Unclear</span>.{' '}
-              <span className="note-hl note-hl-confirmed">
-                I&rsquo;ll send the photos
-              </span>
-              <span className="inline-tag tag-confirmed">Confirmed</span>. Can we
-              go live{' '}
-              <span className="note-hl note-hl-unclear">ASAP</span>
-              <span className="inline-tag tag-unclear">Unclear</span>?&rdquo;
-            </p>
-            <div className="hero-note-legend">
-              <span className="tag-confirmed">Confirmed: ready to quote</span>
-              <span className="tag-unclear">Unclear: ask first</span>
-            </div>
-          </aside>
         </section>
 
-        <div className="workbench">
-          <div className="workbench-sidebar">
-            <PasteSection
-              draftText={draftText}
-              error={pasteError}
-              textareaRef={pasteInputRef}
-              onDraftChange={(val) => {
-                setDraftText(val)
-                if (pasteError) setPasteError(null)
-              }}
-              onSubmit={handleReviewSubmit}
-              onLoadExample={handleLoadExample}
-            />
+        <PasteSection
+          draftText={draftText}
+          error={pasteError}
+          textareaRef={pasteInputRef}
+          onDraftChange={(val) => {
+            setDraftText(val)
+            if (pasteError) setPasteError(null)
+          }}
+          onSubmit={handleReviewSubmit}
+        />
 
-            <section id="faq" className="glass-surface pane" data-reveal>
-              <div className="pane-head">
-                <h2 className="step-title">FAQ</h2>
-                <span className="step-kicker">Help</span>
-              </div>
+        <ReviewSection
+          hasReviewed={hasReviewed}
+          isLoading={isAnalyzing}
+          rawText={engineState.rawText}
+          items={engineState.items}
+          selectedItemId={selectedItemId}
+          onSelectItem={setSelectedItemId}
+          onUpdateLabel={handleUpdateLabel}
+          onAddManualItem={handleAddManualItem}
+        />
+
+        <AskSection
+          hasReviewed={hasReviewed}
+          isLoading={isAnalyzing}
+          exampleLoaded={exampleLoaded}
+          state={engineState}
+          questions={derived.questions}
+          onMoveQuestion={handleMoveQuestion}
+          onApproveChange={handleApproveChange}
+        />
+
+        <BriefSection
+          hasReviewed={hasReviewed}
+          isLoading={isAnalyzing}
+          derived={derived}
+          briefDraft={briefDraft}
+          checkedIds={checkedIds}
+          onBriefDraftChange={setBriefDraft}
+          onToggleCheck={handleToggleCheck}
+        />
+
+        <section id="faq" className="band step-section" data-reveal>
+          <div className="container">
+            <div className="glass-surface step-glass-card">
+              <p className="step-kicker">FAQ</p>
+              <h2 className="step-title">Common questions</h2>
               <div className="faq-list">
                 <details className="faq-item">
                   <summary className="faq-summary">
                     Does my message leave the browser?
                   </summary>
                   <p className="faq-answer">
-                    No. Analysis runs directly in this tab using local rules.
-                    Nothing is saved to storage or sent to a server.
+                    No. Analysis runs directly in this tab using local rules. Nothing is
+                    saved to storage or sent to a server.
                   </p>
                 </details>
                 <details className="faq-item">
                   <summary className="faq-summary">What can it read?</summary>
                   <p className="faq-answer">
                     Plain English website requests up to 4,000 characters: pages,
-                    features, content, launch dates, owners, exclusions, and
-                    limits.
+                    features, content, launch dates, owners, exclusions, and limits.
                   </p>
                 </details>
                 <details className="faq-item">
-                  <summary className="faq-summary">
-                    What if it misses something?
-                  </summary>
+                  <summary className="faq-summary">What if it misses something?</summary>
                   <p className="faq-answer">
-                    Select any missed phrase inside Review, pick its category and
-                    status, and add it directly to your table and brief.
+                    Select any missed phrase inside Step 2, pick its category and
+                    status, and add it directly to your review table and brief.
                   </p>
                 </details>
               </div>
-            </section>
-          </div>
-
-          <div className="workbench-main">
-            <ReviewSection
-              hasReviewed={hasReviewed}
-              isLoading={isAnalyzing}
-              rawText={engineState.rawText}
-              items={engineState.items}
-              selectedItemId={selectedItemId}
-              onSelectItem={setSelectedItemId}
-              onUpdateLabel={handleUpdateLabel}
-              onAddManualItem={handleAddManualItem}
-            />
-
-            <div className="workbench-split">
-              <AskSection
-                hasReviewed={hasReviewed}
-                isLoading={isAnalyzing}
-                exampleLoaded={exampleLoaded}
-                state={engineState}
-                questions={derived.questions}
-                onMoveQuestion={handleMoveQuestion}
-                onApproveChange={handleApproveChange}
-              />
-
-              <BriefSection
-                hasReviewed={hasReviewed}
-                isLoading={isAnalyzing}
-                derived={derived}
-                briefDraft={briefDraft}
-                checkedIds={checkedIds}
-                onBriefDraftChange={setBriefDraft}
-                onToggleCheck={handleToggleCheck}
-              />
             </div>
           </div>
-        </div>
+        </section>
       </main>
 
       <footer className="site-footer">
-        <p className="footer-text">BriefReady by BuildOps</p>
-        <p className="privacy-note">
-          Theme: {theme.charAt(0).toUpperCase() + theme.slice(1)} · Font: Oxanium + Chakra Petch
-        </p>
+        <div className="container">
+          <div className="glass-surface footer-pill">
+            <p className="footer-text">BriefReady by BuildOps</p>
+            <p className="privacy-note">
+              Theme: {theme.charAt(0).toUpperCase() + theme.slice(1)}
+            </p>
+          </div>
+        </div>
       </footer>
     </div>
   )
