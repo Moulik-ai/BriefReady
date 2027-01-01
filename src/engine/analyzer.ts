@@ -407,18 +407,26 @@ export function analyzeWebsiteRequest(rawText: string): EngineState {
 
 /**
  * Public entry point used by the React UI. Most projects go through the shared
- * core engine. The older academy-specific workflow is retained only for the
- * sample scenario because it has bespoke booking reply and slot-upkeep logic.
+ * core engine. The legacy rules path remains for the academy's bespoke booking
+ * flow and a small set of compatibility cases not yet handled consistently by
+ * the shared extractor (literal HTML and standalone exclusion-only requests).
  */
 export function analyzeRequest(rawText: string): EngineState {
   if (!rawText.trim() || rawText.length > MAX_INPUT_LENGTH) {
     return { rawText, items: [], questions: [], questionOrder: [] }
   }
 
-  const needsAcademyWorkflow =
-    /\bfootball\s+academy\b|\btraining\s+schedule\b|\bbook\s+(?:a\s+)?trial\b/i.test(rawText)
+  // Keep the legacy rules path for a small set of inputs whose behaviour is
+  // already part of the UI contract but is not yet matched consistently by
+  // the shared core extractor: the academy booking flow, literal HTML snippets
+  // (where source offsets must refer to the original text), and standalone
+  // exclusion-only statements such as "No online payments.".
+  const needsLegacyWorkflow =
+    /\bfootball\s+academy\b|\btraining\s+schedule\b|\bbook\s+(?:a\s+)?trial\b/i.test(rawText) ||
+    /<\/?[a-z][^>]*>/i.test(rawText) ||
+    /^(?:no|without|do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|not required)\b[\s\S]*$/i.test(rawText.trim())
 
-  return needsAcademyWorkflow
+  return needsLegacyWorkflow
     ? analyzeWebsiteRequest(rawText)
     : analyzeWithCore(rawText)
 }
